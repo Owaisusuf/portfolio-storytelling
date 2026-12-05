@@ -1,0 +1,144 @@
+.ws-root {
+  --ws-paper: #f5f6f2;
+  --ws-navy: #080f1d;
+  --ws-navy-mid: #0b223f;
+  --ws-blue: #1668e3;
+  --ws-blue-hover: #0f56c5;
+  --ws-ink: #080f1d;
+  --ws-muted: #4b5563;
+  --ws-white: #ffffff;
+
+  --ws-cout: cubic-bezier(0.33, 1, 0.68, 1);
+  --ws-qout: cubic-bezier(0.25, 1, 0.5, 1);
+  --ws-hover-ease: cubic-bezier(0.16, 1, 0.3, 1);
+
+  background-color: var(--ws-white);
+  color: var(--ws-ink);
+  font-family: var(--font-geist-sans), -apple-system, BlinkMacSystemFont, sans-serif;
+  overflow-x: clip;
+}
+
+.ws-root ::selection {
+  background-color: var(--ws-blue);
+  color: #ffffff;
+}
+
+.ws-display {
+  font-family: var(--font-space-grotesk), -apple-system, BlinkMacSystemFont, sans-serif;
+}
+
+.ws-tabular {
+  font-variant-numeric: tabular-nums;
+}
+
+.ws-focus-dark:focus-visible {
+  outline: 2px solid #60a5fa;
+  outline-offset: 3px;
+}
+
+.ws-focus-light:focus-visible {
+  outline: 2px solid var(--ws-blue);
+  outline-offset: 3px;
+}
+
+.ws-btn {
+  transition:
+    transform 160ms var(--ws-cout),
+    background-color 180ms var(--ws-cout),
+    border-color 180ms var(--ws-cout),
+    color 180ms var(--ws-cout);
+}
+
+.ws-btn:active {
+  transform: scale(0.97);
+}
+
+.ws-card-media img {
+  transition: transform 680ms var(--ws-hover-ease);
+}
+
+.ws-card-media:hover img {
+  transform: scale(1.025);
+}
+
+@keyframes wsMaskUp {
+  from {
+    opacity: 0;
+    transform: translateY(16px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes wsStageReveal {
+  from {
+    opacity: 0;
+    transform: translateY(18px) scale(0.985);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+@keyframes wsWaGlow {
+  0% {
+    box-shadow:
+      0 10px 26px rgba(8, 15, 29, 0.28),
+      0 0 0 0 rgba(37, 211, 102, 0.58);
+  }
+  70% {
+    box-shadow:
+      0 14px 32px rgba(8, 15, 29, 0.34),
+      0 0 0 13px rgba(37, 211, 102, 0);
+  }
+  100% {
+    box-shadow:
+      0 10px 26px rgba(8, 15, 29, 0.28),
+      0 0 0 0 rgba(37, 211, 102, 0);
+  }
+}
+
+.ws-anim-up {
+  animation: wsMaskUp 560ms var(--ws-qout) both;
+}
+
+.ws-anim-stage {
+  animation: wsStageReveal 720ms var(--ws-qout) both;
+}
+
+.ws-wa-glow {
+  animation: wsWaGlow 2.4s cubic-bezier(0.23, 1, 0.32, 1) infinite;
+}
+
+.ws-reveal {
+  transition:
+    opacity 580ms var(--ws-cout),
+    transform 580ms var(--ws-cout);
+}
+
+.ws-reveal[data-state="hidden"] {
+  opacity: 0;
+  transform: translateY(18px);
+}
+
+.ws-reveal[data-state="visible"] {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ws-btn,
+  .ws-card-media img,
+  .ws-reveal,
+  .ws-anim-up,
+  .ws-anim-stage,
+  .ws-wa-glow {
+    animation: none !important;
+    transition: none !important;
+    transform: none !important;
+    opacity: 1 !important;
+  }
+}

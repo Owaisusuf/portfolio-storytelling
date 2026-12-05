@@ -1,0 +1,71 @@
+import crypto from 'node:crypto';
+import { describe, expect, it } from 'vitest';
+import { checkRateLimit } from '@/lib/websasta/rate-limit';
+import {
+  isValidPhoneNumber,
+  normalizePhoneNumber,
+  publicLeadSchema,
+} from '@/lib/websasta/validation';
+
+describe('WebSasta validation and phone normalization', () => {
+  it('validates and normalizes Indian and international phone numbers', () => {
+    expect(isValidPhoneNumber('9149691391')).toBe(true);
+    expect(normalizePhoneNumber('9149691391')).toBe('+919149691391');
+
+    expect(isValidPhoneNumber('+91 91496 91391')).toBe(true);
+    expect(normalizePhoneNumber('+91 91496 91391')).toBe('+919149691391');
+
+    expect(isValidPhoneNumber('09149691391')).toBe(true);
+    expect(normalizePhoneNumber('09149691391')).toBe('+919149691391');
+
+    expect(isValidPhoneNumber('+44 7911 123456')).toBe(true);
+    expect(normalizePhoneNumber('+44 7911 123456')).toBe('+447911123456');
+
+    expect(isValidPhoneNumber('12345')).toBe(false);
+    expect(isValidPhoneNumber('abc1234567')).toBe(false);
+  });
+
+  it('validates public lead payloads including unlimited and tech support services', () => {
+    const customValid = publicLeadSchema.safeParse({
+      fullName: 'Aamir Lone',
+      businessName: 'Chinar Crafts',
+      phone: '+91 9149691391',
+      service: 'Custom / Unlimited Website',
+      email: 'aamir@example.com',
+      websiteOrInstagram: '@chinarcrafts',
+      budget: '₹5,000–₹15,000',
+      requirements: 'Need an e-commerce catalog with booking support.',
+      utmSource: 'instagram',
+      utmMedium: 'social',
+      utmCampaign: 'bio',
+    });
+    expect(customValid.success).toBe(true);
+
+    const supportValid = publicLeadSchema.safeParse({
+      fullName: 'Sana Mir',
+      businessName: 'Dal Crafts',
+      phone: '+91 9906001122',
+      service: 'Tech Support & Maintenance',
+      requirements: 'SSL and mobile layout fix needed.',
+    });
+    expect(supportValid.success).toBe(true);
+
+    const invalid = publicLeadSchema.safeParse({
+      fullName: 'A',
+      businessName: '',
+      phone: '123',
+      service: 'Invalid Package',
+      email: 'not-an-email',
+    });
+    expect(invalid.success).toBe(false);
+  });
+
+  it('enforces rate limiting after configured quota', () => {
+    const key = `test-${crypto.randomUUID()}`;
+    expect(checkRateLimit(key, 2, 60_000).allowed).toBe(true);
+    expect(checkRateLimit(key, 2, 60_000).allowed).toBe(true);
+    const blocked = checkRateLimit(key, 2, 60_000);
+    expect(blocked.allowed).toBe(false);
+    expect(blocked.remaining).toBe(0);
+  });
+});

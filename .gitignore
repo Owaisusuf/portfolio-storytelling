@@ -1,0 +1,21 @@
+# Dependencies
+node_modules/
+.pnpm-store/
+
+# Next.js
+.next/
+out/
+build/
+next-env.d.ts
+
+# Local env & local dev database
+.env
+.env.local
+.env.*.local
+.data/
+
+# Testing & screenshots
+test-results/
+playwright-report/
+.impeccable/review/
+*.tsbuildinfo
