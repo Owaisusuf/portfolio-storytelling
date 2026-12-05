@@ -31,7 +31,7 @@ export function WebSastaNavbar() {
     <header className="sticky top-0 z-40 border-b border-[#080F1D]/10 bg-[#F5F6F2]/94 backdrop-blur-md">
       <div className="mx-auto flex h-16 max-w-[1360px] items-center justify-between px-4 sm:px-6 lg:px-10">
         <Link
-          href="/websasta"
+          href="/"
           className="ws-display ws-focus-light text-xl font-bold tracking-[-0.03em] text-[#080F1D] sm:text-2xl"
           aria-label="WebSasta home"
         >

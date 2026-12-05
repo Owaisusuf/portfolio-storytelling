@@ -12,7 +12,7 @@ export function WebSastaFooter() {
         <div className="grid grid-cols-1 gap-10 md:grid-cols-12">
           <div className="min-w-0 md:col-span-5">
             <Link
-              href="/websasta"
+              href="/"
               className="ws-display ws-focus-light text-xl font-bold tracking-tight text-[#1D1D1F]"
             >
               websasta<span className="text-[#0071E3]">.</span>
