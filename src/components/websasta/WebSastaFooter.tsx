@@ -2,6 +2,7 @@ import Link from 'next/link';
 import { Instagram, Mail, MessageCircle, Phone } from 'lucide-react';
 import { buildWhatsAppUrl, WEBSISTA_SITE } from '@/lib/websasta/config';
 import { EmailActionButton } from './EmailActionButton';
+import { ScrollReveal } from './ScrollReveal';
 
 export function WebSastaFooter() {
   const currentYear = new Date().getFullYear();
@@ -10,14 +11,14 @@ export function WebSastaFooter() {
     <footer className="bg-[var(--ws-bg)] pb-10 pt-14 text-[var(--ws-ink)] sm:pt-16">
       <div className="mx-auto max-w-[1320px] px-4 sm:px-6 lg:px-8">
         {/* Giant Centered Hero Footer Title matching Kokabe CONTACT US */}
-        <div className="text-center">
+        <ScrollReveal variant="up" className="text-center">
           <a
             href="#enquiry"
             className="ws-display ws-focus inline-block text-[40px] font-semibold uppercase leading-[0.96] tracking-[-0.03em] text-[var(--ws-ink-strong)] transition-opacity hover:opacity-75 sm:text-[64px] lg:text-[84px]"
           >
             CONTACT US
           </a>
-        </div>
+        </ScrollReveal>
 
         {/* 3-Column Studio Contact Row matching Kokabe .contact-info */}
         <div className="mt-10 grid grid-cols-1 gap-8 md:grid-cols-12 md:items-start">

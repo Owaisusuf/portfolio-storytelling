@@ -17,12 +17,12 @@ export function PortfolioSection() {
     if (!el) return;
     const observer = new IntersectionObserver(
       (entries) => {
-        if (entries[0]?.isIntersecting) {
-          setStageVisible(true);
-          observer.disconnect();
-        }
+        const entry = entries[0];
+        if (!entry) return;
+        // Continuous clip-path open/close reveal when scrolling up and down
+        setStageVisible(entry.isIntersecting);
       },
-      { threshold: 0.14 }
+      { threshold: 0.08 }
     );
     observer.observe(el);
     return () => observer.disconnect();
@@ -159,7 +159,10 @@ export function PortfolioSection() {
           {/* Left Active Project Details */}
           <div className="max-w-[540px] shrink-0">
             <span className="block h-[2px] w-7 bg-white" aria-hidden="true" />
-            <p className="mt-5 text-[14px] font-medium text-white/75">
+            <p
+              key={`${activeProject.id}-meta`}
+              className="ws-accordion-in mt-5 text-[14px] font-medium text-white/75"
+            >
               {activeProject.name} &middot; {activeProject.industry} &middot;{' '}
               <span className="uppercase tracking-[0.12em] text-white/55">
                 {viewMode === 'live' ? 'live screenshot' : activeProject.artworkType}
@@ -183,7 +186,11 @@ export function PortfolioSection() {
               ))}
             </h3>
 
-            <p className="mt-4 max-w-[42ch] text-[15px] leading-relaxed text-white/78">
+            <p
+              key={`${activeProject.id}-desc`}
+              className="ws-accordion-in mt-4 max-w-[42ch] text-[15px] leading-relaxed text-white/78"
+              style={{ animationDelay: '90ms' }}
+            >
               {activeProject.description}
             </p>
 

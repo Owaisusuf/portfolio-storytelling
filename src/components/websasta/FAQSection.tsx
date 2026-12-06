@@ -3,6 +3,7 @@
 import { useState } from 'react';
 import { ArrowUpRight, Minus, Plus } from 'lucide-react';
 import { FAQS } from '@/lib/websasta/config';
+import { ScrollReveal } from './ScrollReveal';
 
 export function FAQSection() {
   const [openIndex, setOpenIndex] = useState<number | null>(0);
@@ -15,7 +16,7 @@ export function FAQSection() {
       <div className="mx-auto max-w-[1320px] px-4 sm:px-6 lg:px-8">
         <div className="mx-auto max-w-2xl text-center">
           <h2 className="ws-display text-[32px] font-bold leading-none tracking-[-0.04em] text-[var(--ws-ink-strong)] sm:text-[44px]">
-            Ask Us Anything
+            <ScrollReveal variant="word-mask">Ask Us Anything</ScrollReveal>
           </h2>
           <p className="mt-3 text-sm leading-relaxed text-[var(--ws-muted)] sm:text-base">
             Clear answers on pricing, turnaround, revisions, custom builds, and technical support.
@@ -52,7 +53,7 @@ export function FAQSection() {
                 {isOpen && (
                   <div
                     id={`faq-panel-${idx}`}
-                    className="px-5 pb-4 pt-0 text-sm leading-relaxed text-[var(--ws-muted)] sm:px-6"
+                    className="ws-accordion-in px-5 pb-4 pt-0 text-sm leading-relaxed text-[var(--ws-muted)] sm:px-6"
                   >
                     {faq.answer}
                   </div>

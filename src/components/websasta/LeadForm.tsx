@@ -22,6 +22,7 @@ import {
 import { isValidPhoneNumber } from '@/lib/websasta/validation';
 import { submitWebSastaLead } from '@/lib/websasta/submit-lead';
 import { EmailActionButton } from './EmailActionButton';
+import { ScrollReveal } from './ScrollReveal';
 
 interface FormState {
   fullName: string;
@@ -208,7 +209,7 @@ export function LeadForm() {
             id="enquiry-heading"
             className="ws-display mt-3 text-[36px] font-medium leading-[0.98] tracking-[-0.04em] text-[var(--ws-ink-strong)] sm:text-[50px]"
           >
-            Start your project.
+            <ScrollReveal variant="word-mask">Start your project.</ScrollReveal>
           </h2>
           <p className="mt-4 max-w-md text-sm leading-relaxed text-[var(--ws-muted)] sm:text-base">
             Fill in your details below — opens directly in WhatsApp with your project summary
@@ -268,7 +269,7 @@ export function LeadForm() {
         </div>
 
         {/* Right Architectural Form */}
-        <div className="min-w-0 lg:col-span-7">
+        <ScrollReveal variant="up" delayMs={70} className="min-w-0 lg:col-span-7">
           <div className="rounded-2xl border border-[var(--ws-border)] bg-[var(--ws-surface-elevated)] p-5 sm:p-7">
             {submitted ? (
               <div role="status" aria-live="polite" className="py-6">
@@ -607,7 +608,7 @@ export function LeadForm() {
               </form>
             )}
           </div>
-        </div>
+        </ScrollReveal>
       </div>
     </section>
   );

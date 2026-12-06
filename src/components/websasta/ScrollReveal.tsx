@@ -34,12 +34,12 @@ export function ScrollReveal({
 
     const observer = new IntersectionObserver(
       (entries) => {
-        if (entries[0]?.isIntersecting) {
-          setVisible(true);
-          observer.disconnect();
-        }
+        const entry = entries[0];
+        if (!entry) return;
+        // Continuous bidirectional reveal on every scroll up/down or anchor jump
+        setVisible(entry.isIntersecting);
       },
-      { threshold: 0.08, rootMargin: '0px 0px -30px 0px' }
+      { threshold: 0.06, rootMargin: '-12px 0px -12px 0px' }
     );
 
     observer.observe(el);

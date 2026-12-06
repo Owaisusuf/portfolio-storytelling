@@ -42,9 +42,11 @@ export function PricingSection() {
 
         {/* Hairline Editorial Pricing Ledger Grid */}
         <div className="grid grid-cols-1 border-l border-t border-[var(--ws-border)] md:grid-cols-2 lg:grid-cols-4">
-          {PRICING_PACKAGES.map((pkg) => (
-            <div
+          {PRICING_PACKAGES.map((pkg, idx) => (
+            <ScrollReveal
               key={pkg.id}
+              variant="up"
+              delayMs={idx * 65}
               className="flex flex-col justify-between border-b border-r border-[var(--ws-border)] bg-[var(--ws-surface-elevated)] p-6 transition-colors duration-200 hover:bg-[var(--ws-surface-hover)] sm:p-7"
             >
               <div>
@@ -98,7 +100,7 @@ export function PricingSection() {
                   />
                 </button>
               </div>
-            </div>
+            </ScrollReveal>
           ))}
         </div>
 

@@ -178,6 +178,22 @@ html[data-theme='light'] .ws-root {
   animation: wsWordMaskSlide 0.65s var(--ws-ease-out) both;
 }
 
+/* Accordion & Dynamic Swap Fade-Up */
+@keyframes wsSoftFadeUp {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.ws-accordion-in {
+  animation: wsSoftFadeUp 0.36s var(--ws-ease-out) both;
+}
+
 /* Hero Showcase Slide Enter Zoom Settle */
 @keyframes wsHeroMediaSettle {
   from {
@@ -327,6 +343,7 @@ html[data-theme='light'] .ws-root {
   .ws-reveal-block,
   .ws-word-span,
   .ws-kfw-word,
+  .ws-accordion-in,
   .ws-hero-media-settle,
   .ws-wipe-link,
   .ws-stage-shell,
