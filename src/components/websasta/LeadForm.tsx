@@ -601,8 +601,12 @@ export function LeadForm() {
                   disabled={submitting}
                   className="ws-focus flex w-full cursor-pointer items-center justify-center gap-2 rounded-full bg-[var(--ws-pill-bg)] px-7 py-4 text-sm font-semibold text-[var(--ws-pill-ink)] transition-all duration-200 hover:opacity-90 active:scale-[0.98] disabled:cursor-not-allowed disabled:opacity-60 sm:text-base"
                 >
-                  <MessageCircle className="h-4 w-4 text-[#25D366]" aria-hidden="true" />
-                  {submitting ? 'Opening WhatsApp...' : 'Send Enquiry on WhatsApp'}
+                  <span className="inline-flex h-6 w-6 items-center justify-center rounded-full bg-[#080F1D] text-[#D0FF00]">
+                    <MessageCircle className="h-3.5 w-3.5" aria-hidden="true" />
+                  </span>
+                  <span>
+                    {submitting ? 'Opening WhatsApp...' : 'Send Enquiry on WhatsApp'}
+                  </span>
                   {!submitting && <ArrowUpRight className="h-4 w-4" aria-hidden="true" />}
                 </button>
               </form>

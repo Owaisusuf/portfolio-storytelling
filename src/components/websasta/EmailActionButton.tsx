@@ -84,15 +84,15 @@ export function EmailActionButton({ className = '', children }: EmailActionButto
           role="dialog"
           aria-modal="true"
           aria-labelledby="ws-quick-email-title"
-          className="fixed inset-0 z-50 flex items-center justify-center bg-black/70 p-4 backdrop-blur-sm"
+          className="fixed inset-0 z-50 flex items-center justify-center bg-[#080F1D]/80 p-4 backdrop-blur-sm"
         >
-          <div className="w-full max-w-md rounded-2xl border border-white/15 bg-[#16181c] p-6 text-[#f5f1e8] shadow-2xl sm:p-7">
+          <div className="w-full max-w-md rounded-2xl border border-[#AAB4C2]/20 bg-[#111C2D] p-6 text-[#FFFFFF] shadow-2xl sm:p-7">
             <div className="flex items-start justify-between gap-3">
               <div>
-                <p className="text-[11px] font-medium uppercase tracking-[0.18em] text-[#d0ff00]">
+                <p className="text-[11px] font-medium uppercase tracking-[0.18em] text-[#D0FF00]">
                   Direct Email
                 </p>
-                <h3 id="ws-quick-email-title" className="ws-display mt-1 text-xl font-semibold">
+                <h3 id="ws-quick-email-title" className="ws-display mt-1 text-xl font-semibold text-[#FFFFFF]">
                   Message {WEBSISTA_SITE.email}
                 </h3>
               </div>
@@ -100,7 +100,7 @@ export function EmailActionButton({ className = '', children }: EmailActionButto
                 type="button"
                 onClick={() => setOpen(false)}
                 aria-label="Close email dialog"
-                className="ws-focus inline-flex h-9 w-9 cursor-pointer items-center justify-center rounded-full border border-white/15 text-white hover:bg-white hover:text-[#111]"
+                className="ws-focus inline-flex h-9 w-9 cursor-pointer items-center justify-center rounded-full border border-[#AAB4C2]/25 text-[#FFFFFF] hover:border-[#D0FF00] hover:bg-[#D0FF00] hover:text-[#080F1D]"
               >
                 <X className="h-4 w-4" aria-hidden="true" />
               </button>
@@ -219,7 +219,7 @@ export function EmailActionButton({ className = '', children }: EmailActionButto
                 <button
                   type="submit"
                   disabled={sending}
-                  className="ws-focus flex w-full cursor-pointer items-center justify-center gap-2 rounded-full bg-white px-5 py-3 text-sm font-semibold text-[#111111] transition-opacity hover:opacity-90 disabled:opacity-60"
+                  className="ws-focus flex w-full cursor-pointer items-center justify-center gap-2 rounded-full bg-[#D0FF00] px-5 py-3 text-sm font-bold text-[#080F1D] transition-all hover:brightness-95 disabled:opacity-60"
                 >
                   <Send className="h-4 w-4" aria-hidden="true" />
                   {sending ? 'Sending...' : `Send to ${WEBSISTA_SITE.email}`}

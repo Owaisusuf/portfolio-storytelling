@@ -1,21 +1,21 @@
 .ws-root {
-  --ws-bg: #0e0f11;
-  --ws-surface: #15171b;
-  --ws-surface-elevated: rgba(255, 255, 255, 0.03);
-  --ws-surface-hover: #212121;
-  --ws-header-scroll: rgba(14, 15, 17, 0.82);
-  --ws-ink: #f5f1e8;
+  --ws-bg: #080f1d;
+  --ws-surface: #111c2d;
+  --ws-surface-elevated: #111c2d;
+  --ws-surface-hover: #17253b;
+  --ws-header-scroll: rgba(8, 15, 29, 0.88);
+  --ws-ink: #ffffff;
   --ws-ink-strong: #ffffff;
-  --ws-muted: rgba(245, 241, 232, 0.74);
-  --ws-subtle: rgba(245, 241, 232, 0.5);
-  --ws-border: rgba(255, 255, 255, 0.11);
+  --ws-muted: #aab4c2;
+  --ws-subtle: rgba(170, 180, 194, 0.78);
+  --ws-border: rgba(170, 180, 194, 0.16);
   --ws-border-strong: rgba(255, 255, 255, 0.34);
-  --ws-accent: #d8d8d8;
+  --ws-accent: #d0ff00;
   --ws-lime: #d0ff00;
-  --ws-pill-bg: #ffffff;
-  --ws-pill-ink: #141414;
-  --ws-drawer-left: #111111;
-  --ws-drawer-right: #1d1d1d;
+  --ws-pill-bg: #d0ff00;
+  --ws-pill-ink: #080f1d;
+  --ws-drawer-left: #080f1d;
+  --ws-drawer-right: #111c2d;
 
   --ws-ease-out: cubic-bezier(0.22, 1, 0.36, 1);
   --ws-ease-curtain: cubic-bezier(0.76, 0, 0.24, 1);
@@ -29,25 +29,25 @@
 }
 
 html[data-theme='light'] .ws-root {
-  --ws-bg: #f4efe6;
-  --ws-surface: #ebe4d7;
-  --ws-surface-elevated: rgba(8, 15, 29, 0.03);
-  --ws-surface-hover: #e4dccd;
-  --ws-header-scroll: rgba(244, 239, 230, 0.86);
+  --ws-bg: #f5f6f2;
+  --ws-surface: #ffffff;
+  --ws-surface-elevated: #ffffff;
+  --ws-surface-hover: #eaece5;
+  --ws-header-scroll: rgba(245, 246, 242, 0.9);
   --ws-ink: #080f1d;
-  --ws-ink-strong: #0e0f11;
-  --ws-muted: rgba(8, 15, 29, 0.72);
-  --ws-subtle: rgba(8, 15, 29, 0.5);
+  --ws-ink-strong: #080f1d;
+  --ws-muted: #475569;
+  --ws-subtle: #5c6b80;
   --ws-border: rgba(8, 15, 29, 0.12);
-  --ws-border-strong: rgba(8, 15, 29, 0.32);
-  --ws-accent: #2f45ff;
-  --ws-pill-bg: #0e0f11;
-  --ws-pill-ink: #f5f1e8;
+  --ws-border-strong: rgba(8, 15, 29, 0.3);
+  --ws-accent: #080f1d;
+  --ws-pill-bg: #d0ff00;
+  --ws-pill-ink: #080f1d;
 }
 
 .ws-root ::selection {
-  background-color: #2f45ff;
-  color: #ffffff;
+  background-color: #d0ff00;
+  color: #080f1d;
 }
 
 .ws-display {
@@ -214,13 +214,13 @@ html[data-theme='light'] .ws-root {
 .ws-wipe-link {
   position: relative;
   display: inline-block;
-  color: rgba(245, 241, 232, 0.56);
+  color: #aab4c2;
   transition: color 0.35s ease, transform 0.35s var(--ws-ease-out);
 }
 
 .ws-wipe-link:hover,
 .ws-wipe-link:focus-visible {
-  color: #ffffff;
+  color: #d0ff00;
   transform: translateX(10px);
 }
 
@@ -308,16 +308,16 @@ html[data-theme='light'] .ws-root {
 .ws-flip-tile:focus-visible {
   z-index: 6;
   transform: translate3d(0, -6px, 0) scale(1.015);
-  background-color: var(--ws-ink-strong);
-  border-color: var(--ws-ink-strong);
-  color: var(--ws-bg);
+  background-color: var(--ws-pill-bg);
+  border-color: var(--ws-pill-bg);
+  color: var(--ws-pill-ink);
   box-shadow: 0 22px 46px rgba(0, 0, 0, 0.32);
 }
 
 .ws-flip-tile:hover .ws-flip-muted,
 .ws-flip-tile:focus-visible .ws-flip-muted {
-  color: var(--ws-bg);
-  opacity: 0.72;
+  color: var(--ws-pill-ink);
+  opacity: 0.78;
 }
 
 /* Progress track animation for Featured Stage */

@@ -37,7 +37,7 @@ export function WebSastaFooter() {
                 rel="noopener noreferrer"
                 className="ws-focus inline-flex h-12 items-center gap-3 rounded-full bg-[var(--ws-pill-bg)] pl-4 pr-6 text-sm font-bold text-[var(--ws-pill-ink)] transition-opacity hover:opacity-90"
               >
-                <span className="inline-flex h-7 w-7 items-center justify-center rounded-full bg-[#25D366] text-white">
+                <span className="inline-flex h-7 w-7 items-center justify-center rounded-full bg-[#080F1D] text-[#D0FF00]">
                   <MessageCircle className="h-4 w-4" aria-hidden="true" />
                 </span>
                 Reach us on WhatsApp

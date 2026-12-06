@@ -2,35 +2,29 @@
 
 ## 1. Colour Palette & Surface Tokens
 
-### Dark Mode (Default — Editorial Studio Canvas)
+### Dark Mode (Default — WebSasta Midnight Navy Canvas)
 | Token | Hex / Value | Usage |
 |---|---|---|
-| `--ws-bg` | `#0e0f11` | Primary page canvas & hero base |
-| `--ws-surface` | `#16181c` | Elevated panels, form fields, subtle containers |
-| `--ws-surface-hover` | `#212121` | Service row hover tint |
-| `--ws-drawer-nav` | `#111111` | Fullscreen menu left navigation surface |
-| `--ws-drawer-info` | `#1d1d1d` | Fullscreen menu right contact column |
-| `--ws-ink` | `#f5f1e8` | Primary editorial headline ink (warm ivory off-white) |
-| `--ws-ink-strong` | `#ffffff` | Pure white accents, active borders, inverted button fills |
-| `--ws-muted` | `rgba(245, 241, 232, 0.72)` | Secondary body copy & descriptions |
-| `--ws-subtle` | `rgba(245, 241, 232, 0.48)` | Eyebrows, dividers, subtle metadata |
-| `--ws-border` | `rgba(255, 255, 255, 0.12)` | Hairline horizontal rules & architectural borders |
-| `--ws-border-strong` | `rgba(255, 255, 255, 0.34)` | Outlined pill borders & active controls |
-| `--ws-accent` | `#d0ff00` | Restrained WebSasta lime highlight (used sparingly on micro-accents & active focus indicators, preserving dark luxury restraint) |
-| `--ws-cobalt` | `#2f45ff` | Brand link / focus highlight when paired with warm paper |
-| `--ws-spotlight-bg` | `#f6f1e7` | Warm editorial spotlight card surface (dark ink `#080F1D`) |
+| `--ws-bg` | `#080F1D` | Midnight Navy — Primary background |
+| `--ws-surface` | `#111C2D` | Deep Slate — Secondary dark surfaces, panels, showcase frames |
+| `--ws-surface-hover` | `#17253B` | Deep Slate row hover highlight |
+| `--ws-drawer-left` | `#080F1D` | Fullscreen menu left navigation surface |
+| `--ws-drawer-right` | `#111C2D` | Fullscreen menu right contact column |
+| `--ws-ink` | `#FFFFFF` | Pure White — Headlines & primary typography |
+| `--ws-muted` | `#AAB4C2` | Cool Grey — Secondary text & eyebrows |
+| `--ws-border` | `rgba(170, 180, 194, 0.16)` | Subtle hairline horizontal rules & architectural borders |
+| `--ws-accent` | `#D0FF00` | Neon Lime — Brand accent, CTAs & active highlights |
+| `--ws-pill-ink` | `#080F1D` | Midnight Navy high-contrast ink inside `#D0FF00` CTAs |
 
-### Light Mode (`html[data-theme="light"]` — Warm Bone Paper)
+### Light Mode (`html[data-theme="light"]` — Off White Studio Paper)
 | Token | Hex / Value | Usage |
 |---|---|---|
-| `--ws-bg` | `#f4efe6` | Warm bone architectural canvas (WebSasta paper blend) |
-| `--ws-surface` | `#ebe4d8` | Elevated inputs & secondary surfaces |
-| `--ws-surface-hover` | `#e5ddd0` | Service row hover highlight |
-| `--ws-ink` | `#080F1D` | WebSasta midnight navy ink |
-| `--ws-ink-strong` | `#0e0f11` | Strong dark headlines & button fills |
-| `--ws-muted` | `rgba(8, 15, 29, 0.72)` | Secondary copy |
-| `--ws-border` | `rgba(8, 15, 29, 0.12)` | Hairline borders |
-| `--ws-accent` | `#2f45ff` | Electric editorial cobalt accent (from Kokabe light mode) |
+| `--ws-bg` | `#F5F6F2` | Off White — Light backgrounds |
+| `--ws-surface` | `#FFFFFF` | Pure White elevated inputs & cards |
+| `--ws-surface-hover` | `#EAECE5` | Soft off-white row hover |
+| `--ws-ink` | `#080F1D` | Midnight Navy primary typography |
+| `--ws-muted` | `#475569` | High-contrast secondary slate |
+| `--ws-pill-bg` | `#D0FF00` | Neon Lime primary CTAs with `#080F1D` ink |
 
 ## 2. Typography Scale
 - **Primary Font Family:** `"Plus Jakarta Sans"` (`400`, `500`, `600`, `700`) via `next/font/google` — geometric double-storey sans closely matching Gilroy's proportions, apertures, and tight display kerning.
