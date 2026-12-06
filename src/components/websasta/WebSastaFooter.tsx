@@ -7,20 +7,20 @@ export function WebSastaFooter() {
   const currentYear = new Date().getFullYear();
 
   return (
-    <footer className="bg-[var(--ws-bg)] pb-16 pt-20 text-[var(--ws-ink)] sm:pt-24">
+    <footer className="bg-[var(--ws-bg)] pb-10 pt-14 text-[var(--ws-ink)] sm:pt-16">
       <div className="mx-auto max-w-[1320px] px-4 sm:px-6 lg:px-8">
         {/* Giant Centered Hero Footer Title matching Kokabe CONTACT US */}
         <div className="text-center">
           <a
             href="#enquiry"
-            className="ws-display ws-focus inline-block text-[44px] font-semibold uppercase leading-[0.96] tracking-[-0.03em] text-[var(--ws-ink-strong)] transition-opacity hover:opacity-75 sm:text-[72px] lg:text-[96px]"
+            className="ws-display ws-focus inline-block text-[40px] font-semibold uppercase leading-[0.96] tracking-[-0.03em] text-[var(--ws-ink-strong)] transition-opacity hover:opacity-75 sm:text-[64px] lg:text-[84px]"
           >
             CONTACT US
           </a>
         </div>
 
         {/* 3-Column Studio Contact Row matching Kokabe .contact-info */}
-        <div className="mt-16 grid grid-cols-1 gap-10 md:grid-cols-12 md:items-start">
+        <div className="mt-10 grid grid-cols-1 gap-8 md:grid-cols-12 md:items-start">
           {/* Col 1: Brand + Solid White WhatsApp Pill CTA */}
           <div className="md:col-span-4">
             <Link
@@ -107,7 +107,7 @@ export function WebSastaFooter() {
         </div>
 
         {/* Sub-Footer matching Kokabe horizontal bottom bar */}
-        <div className="mt-16 flex flex-col items-start justify-between gap-4 border-t border-[var(--ws-border)] pt-7 text-xs text-[var(--ws-subtle)] sm:flex-row sm:items-center">
+        <div className="mt-10 flex flex-col items-start justify-between gap-4 border-t border-[var(--ws-border)] pt-6 text-xs text-[var(--ws-subtle)] sm:flex-row sm:items-center">
           <p>
             &copy; {currentYear} WebSasta &middot; {WEBSISTA_SITE.tagline}
           </p>

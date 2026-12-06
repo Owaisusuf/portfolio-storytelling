@@ -63,9 +63,9 @@ export function PortfolioSection() {
   }
 
   return (
-    <section id="work" className="bg-[var(--ws-bg)] pt-20 text-[var(--ws-ink)] sm:pt-28">
+    <section id="work" className="bg-[var(--ws-bg)] pt-12 text-[var(--ws-ink)] sm:pt-16">
       {/* Section Header matching Kokabe .kok-home-services__shell */}
-      <div className="mx-auto flex max-w-[1320px] flex-wrap items-end justify-between gap-6 px-4 pb-12 sm:px-6 sm:pb-16 lg:px-8">
+      <div className="mx-auto flex max-w-[1320px] flex-wrap items-end justify-between gap-6 px-4 pb-8 sm:px-6 sm:pb-10 lg:px-8">
         <div>
           <p className="text-[12px] font-medium uppercase tracking-[0.18em] text-[var(--ws-subtle)]">
             01 &middot; Selected Client Work
@@ -121,11 +121,11 @@ export function PortfolioSection() {
         </div>
       </div>
 
-      {/* Full-Width Interactive Stage matching Kokabe .kfw */}
+      {/* Full-Width Interactive Stage matching Kokabe .kfw — compact vertical proportion */}
       <div
         ref={stageRef}
         data-visible={stageVisible}
-        className="ws-stage-shell relative min-h-[620px] w-full overflow-hidden bg-[#0b0b0c] text-[#f5f1e8] lg:h-[760px]"
+        className="ws-stage-shell relative w-full overflow-hidden bg-[#0b0b0c] text-[#f5f1e8]"
       >
         {/* Background Visual Layer */}
         <div key={`${activeProject.id}-${viewMode}`} className="ws-stage-media absolute inset-0">
@@ -155,7 +155,7 @@ export function PortfolioSection() {
         </div>
 
         {/* Stage Foreground Grid */}
-        <div className="relative z-10 mx-auto flex h-full min-h-[620px] max-w-[1440px] flex-col justify-between gap-10 px-6 py-12 sm:px-10 lg:flex-row lg:items-center lg:px-16 lg:py-14">
+        <div className="relative z-10 mx-auto flex max-w-[1440px] flex-col justify-between gap-8 px-6 py-10 sm:px-10 sm:py-12 lg:flex-row lg:items-center lg:px-16 lg:py-14">
           {/* Left Active Project Details */}
           <div className="max-w-[540px] shrink-0">
             <span className="block h-[2px] w-7 bg-white" aria-hidden="true" />
@@ -294,7 +294,7 @@ export function PortfolioSection() {
       {/* Concise Editorial 4-Project Archive Ledger (Live URLs + Honest Evidence Labels) */}
       <div
         id="portfolio-index"
-        className="mx-auto max-w-[1320px] border-b border-[var(--ws-border)] px-4 py-14 sm:px-6 sm:py-16 lg:px-8"
+        className="mx-auto max-w-[1320px] border-b border-[var(--ws-border)] px-4 py-10 sm:px-6 sm:py-12 lg:px-8"
       >
         <div className="grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-4">
           {PORTFOLIO_PROJECTS.map((project, idx) => (

@@ -37,10 +37,10 @@ export function ServicesSection() {
   return (
     <section
       id="services"
-      className="overflow-x-clip bg-[var(--ws-bg)] py-24 text-[var(--ws-ink)] sm:py-32"
+      className="overflow-x-clip bg-[var(--ws-bg)] py-14 text-[var(--ws-ink)] sm:py-16"
     >
       {/* Section Header */}
-      <div className="mx-auto flex max-w-[1320px] flex-wrap items-end justify-between gap-6 px-4 pb-12 sm:px-6 sm:pb-16 lg:px-8">
+      <div className="mx-auto flex max-w-[1320px] flex-wrap items-end justify-between gap-6 px-4 pb-8 sm:px-6 sm:pb-10 lg:px-8">
         <div>
           <p className="text-[12px] font-medium uppercase tracking-[0.18em] text-[var(--ws-subtle)]">
             02 &middot; Capabilities
@@ -77,13 +77,13 @@ export function ServicesSection() {
                 onClick={() => handleSelectService(service.serviceOption)}
                 className="ws-focus group block w-full border-b border-[var(--ws-border)] text-left transition-colors duration-300 hover:bg-[var(--ws-surface-hover)]"
               >
-                <div className="mx-auto flex max-w-[1320px] flex-col gap-5 px-4 py-7 sm:px-6 sm:py-9 lg:flex-row lg:items-center lg:gap-8 lg:px-8">
+                <div className="mx-auto flex max-w-[1320px] flex-col gap-3 px-4 py-4 sm:px-6 sm:py-5 lg:flex-row lg:items-center lg:gap-8 lg:px-8">
                   {/* Left Oversized Display Title */}
                   <div className="flex min-w-0 flex-1 items-baseline gap-4 transition-transform duration-300 ease-out group-hover:translate-x-2">
                     <span className="ws-tabular text-xs font-medium tracking-[0.16em] text-[var(--ws-subtle)]">
                       {service.number}
                     </span>
-                    <h3 className="ws-display text-[32px] font-medium leading-[0.95] tracking-[-0.04em] text-[var(--ws-ink-strong)] transition-colors duration-300 group-hover:text-[var(--ws-accent)] sm:text-[54px] lg:text-[74px]">
+                    <h3 className="ws-display text-[26px] font-medium leading-[0.98] tracking-[-0.04em] text-[var(--ws-ink-strong)] transition-colors duration-300 group-hover:text-[var(--ws-accent)] sm:text-[42px] lg:text-[54px]">
                       {service.title}
                     </h3>
                   </div>

@@ -5,10 +5,10 @@ export function ProcessTimeline() {
   return (
     <section
       id="process"
-      className="border-b border-[var(--ws-border)] bg-[var(--ws-bg)] py-20 text-[var(--ws-ink)] sm:py-28"
+      className="border-b border-[var(--ws-border)] bg-[var(--ws-bg)] py-14 text-[var(--ws-ink)] sm:py-16"
     >
       <div className="mx-auto max-w-[1320px] px-4 sm:px-6 lg:px-8">
-        <div className="grid grid-cols-1 gap-10 border-b border-[var(--ws-border)] pb-12 lg:grid-cols-12 lg:items-end">
+        <div className="grid grid-cols-1 gap-8 border-b border-[var(--ws-border)] pb-8 lg:grid-cols-12 lg:items-end">
           <div className="lg:col-span-7">
             <p className="text-[12px] font-medium uppercase tracking-[0.18em] text-[var(--ws-subtle)]">
               04 &middot; Working Process
@@ -32,7 +32,7 @@ export function ProcessTimeline() {
               key={step.number}
               variant="up"
               delayMs={idx * 70}
-              className="flex flex-col justify-between py-7 lg:px-6 lg:py-9 first:lg:pl-0 last:lg:pr-0"
+              className="flex flex-col justify-between py-5 lg:px-5 lg:py-6 first:lg:pl-0 last:lg:pr-0"
             >
               <span className="ws-display ws-tabular text-3xl font-semibold tracking-tight text-[var(--ws-accent)]">
                 {step.number}

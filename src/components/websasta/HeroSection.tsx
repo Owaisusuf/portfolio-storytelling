@@ -39,8 +39,8 @@ export function HeroSection() {
 
   return (
     <section id="hero" className="bg-[var(--ws-bg)] text-[#f5f1e8]">
-      {/* Dark Studio Hero matching Kokabe Studio obsidian authority */}
-      <div className="relative flex min-h-[640px] w-full flex-col justify-end overflow-hidden bg-[#0e0f11] pb-10 pt-24 sm:min-h-[88svh] sm:pb-14 sm:pt-32">
+      {/* Dark Studio Hero matching Kokabe Studio obsidian authority — compact above-the-fold balance */}
+      <div className="relative flex w-full flex-col justify-center overflow-hidden bg-[#0e0f11] pb-10 pt-24 sm:pb-12 sm:pt-28 lg:min-h-[620px] lg:pb-14 lg:pt-32">
         {/* Subtle Ambient Depth Wash (Zero competing text/imagery behind H1) */}
         <div
           aria-hidden="true"
@@ -158,23 +158,23 @@ export function HeroSection() {
         </div>
       </div>
 
-      {/* Below-Hero Centered Portfolio Pill CTA + Editorial Trust Row (Kokabe Rhythm) */}
-      <div className="border-b border-[var(--ws-border)] bg-[var(--ws-bg)] py-12 text-center text-[var(--ws-ink)] sm:py-14">
-        <div className="mx-auto max-w-[1320px] px-4 sm:px-6 lg:px-8">
+      {/* Compact Below-Hero Editorial Strip */}
+      <div className="border-b border-[var(--ws-border)] bg-[var(--ws-bg)] py-7 text-center text-[var(--ws-ink)] sm:py-8">
+        <div className="mx-auto flex max-w-[1320px] flex-col items-center justify-between gap-5 px-4 sm:px-6 lg:flex-row lg:px-8">
           <a
             href="#work"
-            className="ws-focus group inline-flex items-center gap-2 rounded-full border border-[var(--ws-border-strong)] px-7 py-3 text-sm font-medium text-[var(--ws-ink-strong)] transition-all duration-200 hover:bg-[var(--ws-ink-strong)] hover:text-[var(--ws-bg)] active:scale-[0.97]"
+            className="ws-focus group inline-flex shrink-0 items-center gap-2 rounded-full border border-[var(--ws-border-strong)] px-6 py-2.5 text-xs font-medium uppercase tracking-[0.12em] text-[var(--ws-ink-strong)] transition-all duration-200 hover:bg-[var(--ws-ink-strong)] hover:text-[var(--ws-bg)] active:scale-[0.97]"
           >
             Check Our Portfolio
             <ArrowUpRight
-              className="h-4 w-4 transition-transform duration-200 group-hover:translate-x-0.5 group-hover:-translate-y-0.5"
+              className="h-3.5 w-3.5 transition-transform duration-200 group-hover:translate-x-0.5 group-hover:-translate-y-0.5"
               aria-hidden="true"
             />
           </a>
 
           <ul
             aria-label="WebSasta studio assurances"
-            className="mt-8 flex flex-wrap items-center justify-center gap-x-8 gap-y-2 text-xs uppercase tracking-[0.15em] text-[var(--ws-subtle)]"
+            className="flex flex-wrap items-center justify-center gap-x-6 gap-y-2 text-[11px] uppercase tracking-[0.14em] text-[var(--ws-subtle)] lg:justify-end"
           >
             {TRUST_INDICATORS.map((item) => (
               <li key={item} className="flex items-center gap-2">

@@ -21,10 +21,10 @@ export function PricingSection() {
   return (
     <section
       id="pricing"
-      className="border-b border-[var(--ws-border)] bg-[var(--ws-bg)] py-20 text-[var(--ws-ink)] sm:py-28"
+      className="border-b border-[var(--ws-border)] bg-[var(--ws-bg)] py-14 text-[var(--ws-ink)] sm:py-16"
     >
       <div className="mx-auto max-w-[1320px] px-4 sm:px-6 lg:px-8">
-        <div className="flex flex-wrap items-end justify-between gap-6 pb-12 sm:pb-16">
+        <div className="flex flex-wrap items-end justify-between gap-6 pb-8 sm:pb-10">
           <div>
             <p className="text-[12px] font-medium uppercase tracking-[0.18em] text-[var(--ws-subtle)]">
               03 &middot; Transparent Scope

@@ -175,9 +175,9 @@ export function LeadForm() {
     <section
       id="enquiry"
       aria-labelledby="enquiry-heading"
-      className="border-b border-[var(--ws-border)] bg-[var(--ws-bg)] py-20 text-[var(--ws-ink)] sm:py-28"
+      className="border-b border-[var(--ws-border)] bg-[var(--ws-bg)] py-14 text-[var(--ws-ink)] sm:py-16"
     >
-      <div className="mx-auto grid max-w-[1320px] grid-cols-1 gap-12 px-4 sm:px-6 lg:grid-cols-12 lg:px-8">
+      <div className="mx-auto grid max-w-[1320px] grid-cols-1 gap-10 px-4 sm:px-6 lg:grid-cols-12 lg:px-8">
         {/* Left Studio Contact Info */}
         <div className="min-w-0 lg:col-span-5">
           <p className="text-[12px] font-medium uppercase tracking-[0.18em] text-[var(--ws-subtle)]">
@@ -248,7 +248,7 @@ export function LeadForm() {
 
         {/* Right Architectural Form */}
         <div className="min-w-0 lg:col-span-7">
-          <div className="rounded-2xl border border-[var(--ws-border)] bg-[var(--ws-surface-elevated)] p-6 sm:p-10">
+          <div className="rounded-2xl border border-[var(--ws-border)] bg-[var(--ws-surface-elevated)] p-5 sm:p-7">
             {submitted ? (
               <div role="status" aria-live="polite" className="py-6">
                 <div className="inline-flex h-12 w-12 items-center justify-center rounded-full bg-[var(--ws-ink-strong)] text-[var(--ws-bg)]">
