@@ -1,55 +1,63 @@
-import { PROCESS_STEPS } from '@/lib/websasta/config';
-import { Reveal } from './Reveal';
+import { PROCESS_STEPS, WHY_WEBSISTA_POINTS } from '@/lib/websasta/config';
+import { ScrollReveal } from './ScrollReveal';
 
 export function ProcessTimeline() {
   return (
     <section
       id="process"
-      aria-labelledby="process-heading"
-      className="bg-[#0B223F] py-20 text-white sm:py-24 lg:py-28"
+      className="border-b border-[var(--ws-border)] bg-[var(--ws-bg)] py-20 text-[var(--ws-ink)] sm:py-28"
     >
-      <div className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
-        <div className="max-w-3xl">
-          <p className="text-xs font-semibold uppercase tracking-[0.18em] text-[#60A5FA]">
-            How It Works
-          </p>
-          <h2
-            id="process-heading"
-            className="ws-display mt-3 text-[clamp(2rem,4.6vw,3.5rem)] font-bold leading-[1.04] tracking-[-0.03em] text-white"
-          >
-            From idea to online.
-            <br />
-            In five clear steps.
-          </h2>
+      <div className="mx-auto max-w-[1320px] px-4 sm:px-6 lg:px-8">
+        <div className="grid grid-cols-1 gap-10 border-b border-[var(--ws-border)] pb-12 lg:grid-cols-12 lg:items-end">
+          <div className="lg:col-span-7">
+            <p className="text-[12px] font-medium uppercase tracking-[0.18em] text-[var(--ws-subtle)]">
+              04 &middot; Working Process
+            </p>
+            <h2 className="ws-display mt-3 text-[38px] font-medium leading-[0.95] tracking-[-0.04em] text-[var(--ws-ink-strong)] sm:text-[54px] lg:text-[64px]">
+              <ScrollReveal variant="word-mask">Structured from brief to launch.</ScrollReveal>
+            </h2>
+          </div>
+          <div className="lg:col-span-5">
+            <p className="text-sm leading-relaxed text-[var(--ws-muted)]">
+              No guesswork, no surprise costs, and no fake rush timers. Every client previews the
+              finished build before final balance payment.
+            </p>
+          </div>
         </div>
 
-        <ol className="relative mt-14 grid grid-cols-1 gap-5 md:grid-cols-5 md:gap-4">
-          {PROCESS_STEPS.map((step, index) => (
-            <Reveal key={step.number} delayMs={index * 55} className="flex">
-              <li className="relative flex w-full flex-col justify-between rounded-2xl border border-white/12 bg-[#113159] p-6">
-                <div>
-                  <div className="flex items-center justify-between">
-                    <span className="ws-display ws-tabular text-3xl font-bold text-[#60A5FA]">
-                      {step.number}
-                    </span>
-                    {index < PROCESS_STEPS.length - 1 && (
-                      <span
-                        className="ml-4 hidden h-px flex-1 bg-white/15 md:block"
-                        aria-hidden="true"
-                      />
-                    )}
-                  </div>
-                  <h3 className="ws-display mt-5 text-base font-semibold leading-snug text-white">
-                    {step.title}
-                  </h3>
-                  <p className="mt-2 text-sm leading-relaxed text-[#CBD5E1]">
-                    {step.description}
-                  </p>
-                </div>
-              </li>
-            </Reveal>
+        {/* 5-Step Editorial Numbered Strip */}
+        <div className="grid grid-cols-1 divide-y divide-[var(--ws-border)] border-b border-[var(--ws-border)] lg:grid-cols-5 lg:divide-x lg:divide-y-0">
+          {PROCESS_STEPS.map((step, idx) => (
+            <ScrollReveal
+              key={step.number}
+              variant="up"
+              delayMs={idx * 70}
+              className="flex flex-col justify-between py-7 lg:px-6 lg:py-9 first:lg:pl-0 last:lg:pr-0"
+            >
+              <span className="ws-display ws-tabular text-3xl font-semibold tracking-tight text-[var(--ws-accent)]">
+                {step.number}
+              </span>
+              <div className="mt-6">
+                <h3 className="ws-display text-lg font-semibold tracking-tight text-[var(--ws-ink-strong)]">
+                  {step.title}
+                </h3>
+                <p className="mt-2 text-sm leading-relaxed text-[var(--ws-muted)]">
+                  {step.description}
+                </p>
+              </div>
+            </ScrollReveal>
           ))}
-        </ol>
+        </div>
+
+        {/* Studio Principles */}
+        <div className="mt-10 flex flex-wrap items-center gap-x-8 gap-y-3 text-xs text-[var(--ws-muted)]">
+          {WHY_WEBSISTA_POINTS.slice(0, 6).map((point) => (
+            <span key={point} className="inline-flex items-center gap-2">
+              <span className="h-1.5 w-1.5 rounded-full bg-[var(--ws-accent)]" aria-hidden="true" />
+              {point}
+            </span>
+          ))}
+        </div>
       </div>
     </section>
   );

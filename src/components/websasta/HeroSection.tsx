@@ -1,80 +1,188 @@
-import { ArrowRight, ArrowUpRight } from 'lucide-react';
-import { HeroVisual } from './HeroVisual';
+'use client';
+
+import { useEffect, useState } from 'react';
+import Image from 'next/image';
+import { ArrowUpRight, ChevronLeft, ChevronRight, ExternalLink } from 'lucide-react';
+import { PORTFOLIO_PROJECTS, TRUST_INDICATORS } from '@/lib/websasta/config';
+
+const SLIDES = [
+  PORTFOLIO_PROJECTS[2], // KSS Ventures (clean architectural dark studio mockup)
+  PORTFOLIO_PROJECTS[3], // The Lost Wonders (live Kashmir travel screenshot)
+  PORTFOLIO_PROJECTS[1], // MAP Advertisers (live dark printing & branding site)
+  PORTFOLIO_PROJECTS[0], // FM Cab Service (live Kashmir cab & travel site)
+];
 
 export function HeroSection() {
-  return (
-    <section
-      aria-labelledby="websasta-hero-heading"
-      className="border-b border-[#080F1D]/10 bg-[#F5F6F2] pb-14 pt-8 text-[#080F1D] sm:pb-20 sm:pt-12 lg:pb-24 lg:pt-14"
-    >
-      <div className="mx-auto max-w-[1360px] px-4 sm:px-6 lg:px-10">
-        <div className="grid grid-cols-1 items-center gap-10 lg:grid-cols-[minmax(0,0.94fr)_minmax(0,1.06fr)] lg:gap-12">
-          {/* Left Editorial Typography (~47%) */}
-          <div className="min-w-0">
-            <div className="ws-anim-up flex items-center gap-3 text-[11px] font-semibold uppercase tracking-[0.18em] text-[#4B5563]">
-              <span className="h-px w-6 bg-[#080F1D]/35" aria-hidden="true" />
-              <span>Digital Design Studio &middot; Kashmir &amp; India</span>
-            </div>
+  const [activeIndex, setActiveIndex] = useState(0);
 
-            <h1
-              id="websasta-hero-heading"
-              style={{ animationDelay: '60ms' }}
-              className="ws-display ws-anim-up mt-5 text-[clamp(2.55rem,4.7vw,4.9rem)] font-bold leading-[0.96] tracking-[-0.04em] text-[#080F1D]"
-            >
-              <span className="block sm:whitespace-nowrap">Big ideas.</span>
-              <span className="block sm:whitespace-nowrap">Small budgets.</span>
-              <span className="block text-[#1668E3] sm:whitespace-nowrap">Better websites.</span>
+  useEffect(() => {
+    const mq = window.matchMedia('(prefers-reduced-motion: reduce)');
+    if (mq.matches) return;
+
+    const timer = window.setInterval(() => {
+      setActiveIndex((prev) => (prev + 1) % SLIDES.length);
+    }, 5500);
+    return () => window.clearInterval(timer);
+  }, []);
+
+  const currentSlide = SLIDES[activeIndex];
+  const slideImg =
+    currentSlide.id === 'kss-ventures' ? currentSlide.coverImage : currentSlide.liveScreenshot;
+
+  function prevSlide() {
+    setActiveIndex((prev) => (prev - 1 + SLIDES.length) % SLIDES.length);
+  }
+
+  function nextSlide() {
+    setActiveIndex((prev) => (prev + 1) % SLIDES.length);
+  }
+
+  return (
+    <section id="hero" className="bg-[var(--ws-bg)] text-[#f5f1e8]">
+      {/* Dark Studio Hero matching Kokabe Studio obsidian authority */}
+      <div className="relative flex min-h-[640px] w-full flex-col justify-end overflow-hidden bg-[#0e0f11] pb-10 pt-24 sm:min-h-[88svh] sm:pb-14 sm:pt-32">
+        {/* Subtle Ambient Depth Wash (Zero competing text/imagery behind H1) */}
+        <div
+          aria-hidden="true"
+          className="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_65%_55%_at_78%_42%,rgba(47,69,255,0.14),rgba(14,15,17,0)_72%)]"
+        />
+
+        <div className="relative z-10 mx-auto grid w-full max-w-[1320px] grid-cols-1 items-end gap-10 px-4 sm:px-6 lg:grid-cols-12 lg:gap-12 lg:px-8">
+          {/* Left Typography & Conversion Column (~48%) */}
+          <div className="lg:col-span-6">
+            <p className="ws-hero-stagger-1 text-[12px] font-medium uppercase tracking-[0.18em] text-[#f5f1e8]/65 sm:text-[13px]">
+              WEBSISTA &middot; KASHMIR &amp; INDIA
+            </p>
+
+            <h1 className="ws-display ws-hero-stagger-2 mt-4 max-w-[9.5ch] text-[44px] font-normal leading-[0.92] tracking-[-0.05em] text-[#f5f1e8] sm:text-[68px] lg:text-[84px]">
+              Good design. Better business.
             </h1>
 
-            <p
-              style={{ animationDelay: '130ms' }}
-              className="ws-anim-up mt-6 max-w-md text-base leading-relaxed text-[#4B5563] sm:text-lg"
-            >
+            <p className="ws-hero-stagger-2 mt-6 max-w-[38ch] text-[15px] font-normal leading-[1.6] text-[#f5f1e8]/76 sm:text-base">
               Professional websites and creative design for ambitious businesses. Built with care,
               priced for everyone.
             </p>
 
-            <div
-              style={{ animationDelay: '200ms' }}
-              className="ws-anim-up mt-7 flex flex-col items-start gap-3 sm:flex-row sm:items-center sm:gap-5"
-            >
+            <div className="ws-hero-stagger-3 mt-8 flex flex-wrap items-center gap-6">
               <a
                 href="#enquiry"
-                className="ws-btn ws-focus-light ws-tabular group inline-flex w-full items-center justify-center gap-2.5 rounded-full bg-[#080F1D] px-7 py-3.5 text-sm font-semibold text-white hover:bg-[#1668E3] sm:w-auto sm:text-base"
+                className="ws-focus group inline-flex items-center gap-2 rounded-full bg-white px-6 py-3 text-sm font-semibold text-[#111111] transition-all duration-200 hover:bg-[#f5f1e8] active:scale-[0.97]"
               >
-                Get a Website — From ₹999
-                <ArrowRight
-                  className="h-4 w-4 transition-transform duration-200 group-hover:translate-x-0.5"
+                Get a Website &mdash; From ₹999
+                <ArrowUpRight
+                  className="h-4 w-4 transition-transform duration-200 group-hover:translate-x-0.5 group-hover:-translate-y-0.5"
                   aria-hidden="true"
                 />
               </a>
 
               <a
                 href="#work"
-                className="ws-focus-light group inline-flex items-center gap-1.5 border-b border-[#080F1D]/30 pb-1 text-sm font-semibold text-[#080F1D] transition-colors hover:border-[#1668E3] hover:text-[#1668E3] sm:text-base"
+                className="ws-focus inline-flex items-center gap-1.5 border-b border-[#f5f1e8]/45 pb-1.5 text-[15px] font-normal text-[#f5f1e8] transition-colors hover:border-[#f5f1e8]"
               >
                 Explore Our Work
-                <ArrowUpRight
-                  className="h-4 w-4 transition-transform duration-200 group-hover:translate-x-0.5 group-hover:-translate-y-0.5"
-                  aria-hidden="true"
-                />
               </a>
             </div>
 
-            <div
-              style={{ animationDelay: '260ms' }}
-              className="ws-anim-up mt-8 flex flex-wrap items-center gap-x-5 gap-y-2 border-t border-[#080F1D]/12 pt-4 text-xs font-medium text-[#4B5563]"
-            >
-              <span>Domain and hosting charges extra.</span>
-              <span aria-hidden="true">&middot;</span>
-              <span className="text-[#080F1D]">Preview before final payment.</span>
-            </div>
+            <p className="ws-hero-stagger-3 mt-4 text-xs text-[#f5f1e8]/50">
+              Domain and hosting charges extra. Transparent scope agreed before work starts.
+            </p>
           </div>
 
-          {/* Right Art-Directed Real Portfolio Composition (~55%) */}
-          <div className="min-w-0">
-            <HeroVisual />
+          {/* Right Curated Showcase Stage (~52%) — Zero Overlap With Navbar or Headline */}
+          <div className="lg:col-span-6">
+            <div className="overflow-hidden rounded-2xl border border-white/12 bg-[#14161a] shadow-[0_32px_80px_rgba(0,0,0,0.65)]">
+              <div className="relative aspect-[16/10] w-full overflow-hidden bg-[#0b0c0f]">
+                <Image
+                  key={currentSlide.id}
+                  src={slideImg}
+                  alt={currentSlide.alt}
+                  fill
+                  priority
+                  sizes="(max-width: 1024px) 94vw, 620px"
+                  className="ws-hero-media-settle object-cover object-top"
+                />
+                <div
+                  aria-hidden="true"
+                  className="pointer-events-none absolute inset-x-0 bottom-0 h-20 bg-gradient-to-t from-[#14161a] via-[#14161a]/45 to-transparent"
+                />
+              </div>
+
+              {/* Clean Architectural Footer Bar on Showcase */}
+              <div className="flex items-center justify-between gap-3 border-t border-white/10 px-4 py-3.5 sm:px-5 sm:py-4">
+                <div className="min-w-0">
+                  <p className="text-[11px] font-medium uppercase tracking-[0.16em] text-[#f5f1e8]/55">
+                    {currentSlide.number} &middot; {currentSlide.industry} &middot;{' '}
+                    {currentSlide.id === 'kss-ventures' ? 'Design Concept' : 'Live Website'}
+                  </p>
+                  <div className="mt-0.5 flex items-center gap-2">
+                    <span className="ws-display text-sm font-semibold text-[#f5f1e8] sm:text-base">
+                      {currentSlide.name}
+                    </span>
+                    <a
+                      href={currentSlide.liveUrl}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="ws-focus inline-flex items-center gap-1 text-xs text-[#f5f1e8]/65 hover:text-[#d0ff00]"
+                    >
+                      {currentSlide.liveUrl.replace('https://', '')}
+                      <ExternalLink className="h-3 w-3" aria-hidden="true" />
+                    </a>
+                  </div>
+                </div>
+
+                {/* Circular Showcase Switcher Controls */}
+                <div className="flex items-center gap-2.5">
+                  <span className="ws-tabular mr-1 text-xs font-medium tracking-[0.14em] text-[#f5f1e8]/60">
+                    0{activeIndex + 1} / 0{SLIDES.length}
+                  </span>
+                  <button
+                    type="button"
+                    onClick={prevSlide}
+                    aria-label="Previous showcase slide"
+                    className="ws-focus inline-flex h-10 w-10 items-center justify-center rounded-full border border-white/20 text-[#f5f1e8] transition-colors hover:border-white hover:bg-white hover:text-[#111]"
+                  >
+                    <ChevronLeft className="h-4 w-4" aria-hidden="true" />
+                  </button>
+                  <button
+                    type="button"
+                    onClick={nextSlide}
+                    aria-label="Next showcase slide"
+                    className="ws-focus inline-flex h-10 w-10 items-center justify-center rounded-full border border-white/20 text-[#f5f1e8] transition-colors hover:border-white hover:bg-white hover:text-[#111]"
+                  >
+                    <ChevronRight className="h-4 w-4" aria-hidden="true" />
+                  </button>
+                </div>
+              </div>
+            </div>
           </div>
+        </div>
+      </div>
+
+      {/* Below-Hero Centered Portfolio Pill CTA + Editorial Trust Row (Kokabe Rhythm) */}
+      <div className="border-b border-[var(--ws-border)] bg-[var(--ws-bg)] py-12 text-center text-[var(--ws-ink)] sm:py-14">
+        <div className="mx-auto max-w-[1320px] px-4 sm:px-6 lg:px-8">
+          <a
+            href="#work"
+            className="ws-focus group inline-flex items-center gap-2 rounded-full border border-[var(--ws-border-strong)] px-7 py-3 text-sm font-medium text-[var(--ws-ink-strong)] transition-all duration-200 hover:bg-[var(--ws-ink-strong)] hover:text-[var(--ws-bg)] active:scale-[0.97]"
+          >
+            Check Our Portfolio
+            <ArrowUpRight
+              className="h-4 w-4 transition-transform duration-200 group-hover:translate-x-0.5 group-hover:-translate-y-0.5"
+              aria-hidden="true"
+            />
+          </a>
+
+          <ul
+            aria-label="WebSasta studio assurances"
+            className="mt-8 flex flex-wrap items-center justify-center gap-x-8 gap-y-2 text-xs uppercase tracking-[0.15em] text-[var(--ws-subtle)]"
+          >
+            {TRUST_INDICATORS.map((item) => (
+              <li key={item} className="flex items-center gap-2">
+                <span className="h-1 w-1 rounded-full bg-[var(--ws-accent)]" aria-hidden="true" />
+                <span>{item}</span>
+              </li>
+            ))}
+          </ul>
         </div>
       </div>
     </section>

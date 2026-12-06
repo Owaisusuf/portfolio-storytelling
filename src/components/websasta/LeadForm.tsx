@@ -19,6 +19,7 @@ import {
   type ServiceOption,
 } from '@/lib/websasta/config';
 import { isValidPhoneNumber } from '@/lib/websasta/validation';
+import { submitWebSastaLead } from '@/lib/websasta/submit-lead';
 import { EmailActionButton } from './EmailActionButton';
 
 interface FormState {
@@ -136,24 +137,12 @@ export function LeadForm() {
     setSubmitting(true);
 
     try {
-      const response = await fetch('/api/websasta/leads', {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({
-          ...form,
-          ...utmRef.current,
-        }),
+      const payload = await submitWebSastaLead({
+        ...form,
+        ...utmRef.current,
       });
 
-      const payload = (await response.json().catch(() => ({}))) as {
-        ok?: boolean;
-        referenceCode?: string;
-        service?: string;
-        error?: string;
-        fieldErrors?: Record<string, string>;
-      };
-
-      if (!response.ok || !payload.ok || !payload.referenceCode) {
+      if (!payload.ok || !payload.referenceCode) {
         if (payload.fieldErrors) {
           setFieldErrors(payload.fieldErrors);
         }
@@ -174,105 +163,111 @@ export function LeadForm() {
         service: payload.service || form.service,
       });
       setForm(INITIAL_FORM);
-    } catch {
-      setFormError(
-        'Network error while submitting your enquiry. Please check your connection or message us on WhatsApp.'
-      );
     } finally {
       setSubmitting(false);
     }
   }
 
+  const inputClassName =
+    'ws-focus mt-2 w-full rounded-xl border border-[var(--ws-border)] bg-[var(--ws-surface-elevated)] px-4 py-3 text-sm text-[var(--ws-ink-strong)] placeholder:text-[var(--ws-subtle)]';
+
   return (
     <section
       id="enquiry"
       aria-labelledby="enquiry-heading"
-      className="bg-[#F3F7FD] py-20 text-[#0F1B2D] sm:py-24 lg:py-28"
+      className="border-b border-[var(--ws-border)] bg-[var(--ws-bg)] py-20 text-[var(--ws-ink)] sm:py-28"
     >
-      <div className="mx-auto grid max-w-6xl grid-cols-1 gap-12 px-4 sm:px-6 lg:grid-cols-12 lg:px-8">
+      <div className="mx-auto grid max-w-[1320px] grid-cols-1 gap-12 px-4 sm:px-6 lg:grid-cols-12 lg:px-8">
+        {/* Left Studio Contact Info */}
         <div className="min-w-0 lg:col-span-5">
-          <p className="text-xs font-semibold uppercase tracking-[0.18em] text-[#0071E3]">
-            Project &amp; Support Enquiry
+          <p className="text-[12px] font-medium uppercase tracking-[0.18em] text-[var(--ws-subtle)]">
+            05 &middot; Project Brief
           </p>
           <h2
             id="enquiry-heading"
-            className="ws-display mt-3 text-[clamp(2rem,4.4vw,3.4rem)] font-bold leading-[1.04] tracking-[-0.03em] text-[#1D1D1F]"
+            className="ws-display mt-3 text-[36px] font-medium leading-[0.98] tracking-[-0.04em] text-[var(--ws-ink-strong)] sm:text-[50px]"
           >
-            Let&apos;s build or fix something together.
+            Start your project.
           </h2>
-          <p className="mt-4 max-w-md text-base leading-relaxed text-[#6E6E73]">
-            Works from any phone or computer without needing an email app configured.
+          <p className="mt-4 max-w-md text-sm leading-relaxed text-[var(--ws-muted)] sm:text-base">
+            Share your requirements or website support issue. Submits reliably over HTTPS from any
+            phone or computer without needing an external mail app.
           </p>
 
-          <div className="mt-8 space-y-3">
+          <div className="mt-8 border-t border-[var(--ws-border)]">
             <a
               href={buildServiceWhatsAppUrl(form.service)}
               target="_blank"
               rel="noopener noreferrer"
               onClick={() => trackWebSastaEvent('whatsapp_click', { location: 'enquiry_sidebar' })}
-              className="ws-btn ws-focus-light flex items-center justify-between rounded-2xl border border-black/8 bg-white px-5 py-4 text-sm font-semibold text-[#1D1D1F] hover:border-[#25D366]"
+              className="ws-focus flex items-center justify-between border-b border-[var(--ws-border)] py-4 text-sm font-medium text-[var(--ws-ink-strong)] transition-colors hover:text-[var(--ws-accent)]"
             >
               <span className="flex items-center gap-3">
-                <MessageCircle className="h-5 w-5 text-[#16A34A]" aria-hidden="true" />
-                Chat directly on WhatsApp
+                <MessageCircle className="h-4 w-4 text-[#25D366]" aria-hidden="true" />
+                Chat on WhatsApp
               </span>
-              <ArrowUpRight className="h-4 w-4 text-[#16A34A]" aria-hidden="true" />
+              <ArrowUpRight className="h-4 w-4" aria-hidden="true" />
             </a>
 
             <a
               href={WEBSISTA_SITE.social.instagramUrl}
               target="_blank"
               rel="noopener noreferrer"
-              className="ws-btn ws-focus-light flex items-center justify-between rounded-2xl border border-black/8 bg-white px-5 py-4 text-sm font-semibold text-[#1D1D1F] hover:border-[#E1306C]/50"
+              className="ws-focus flex items-center justify-between border-b border-[var(--ws-border)] py-4 text-sm font-medium text-[var(--ws-ink-strong)] transition-colors hover:text-[var(--ws-accent)]"
             >
               <span className="flex items-center gap-3">
-                <Instagram className="h-5 w-5 text-[#E1306C]" aria-hidden="true" />
+                <Instagram className="h-4 w-4" aria-hidden="true" />
                 Instagram @{WEBSISTA_SITE.social.instagramHandle}
               </span>
-              <ArrowUpRight className="h-4 w-4 text-[#0071E3]" aria-hidden="true" />
+              <ArrowUpRight className="h-4 w-4" aria-hidden="true" />
             </a>
 
             <a
               href={WEBSISTA_SITE.phoneHref}
               onClick={() => trackWebSastaEvent('call_click', { location: 'enquiry_sidebar' })}
-              className="ws-btn ws-focus-light flex items-center justify-between rounded-2xl border border-black/8 bg-white px-5 py-4 text-sm font-semibold text-[#1D1D1F] hover:border-[#0071E3]"
+              className="ws-focus flex items-center justify-between border-b border-[var(--ws-border)] py-4 text-sm font-medium text-[var(--ws-ink-strong)] transition-colors hover:text-[var(--ws-accent)]"
             >
               <span className="flex items-center gap-3 ws-tabular">
-                <Phone className="h-5 w-5 text-[#0071E3]" aria-hidden="true" />
+                <Phone className="h-4 w-4" aria-hidden="true" />
                 {WEBSISTA_SITE.phoneDisplay}
               </span>
-              <ArrowUpRight className="h-4 w-4 text-[#0071E3]" aria-hidden="true" />
+              <ArrowUpRight className="h-4 w-4" aria-hidden="true" />
             </a>
 
-            <EmailActionButton className="ws-btn ws-focus-light flex w-full items-center justify-between rounded-2xl border border-black/8 bg-white px-5 py-4 text-left text-sm font-semibold text-[#1D1D1F] hover:border-[#0071E3]">
+            <EmailActionButton className="ws-focus flex w-full items-center justify-between border-b border-[var(--ws-border)] py-4 text-left text-sm font-medium text-[var(--ws-ink-strong)] transition-colors hover:text-[var(--ws-accent)]">
               <span className="flex items-center gap-3">
-                <Mail className="h-5 w-5 text-[#0071E3]" aria-hidden="true" />
+                <Mail className="h-4 w-4" aria-hidden="true" />
                 <span>{WEBSISTA_SITE.email}</span>
               </span>
-              <span className="text-xs font-medium text-[#0071E3]">Send / Copy</span>
+              <span className="text-xs uppercase tracking-[0.14em] text-[var(--ws-subtle)]">
+                Send / Copy
+              </span>
             </EmailActionButton>
           </div>
         </div>
 
+        {/* Right Architectural Form */}
         <div className="min-w-0 lg:col-span-7">
-          <div className="rounded-[28px] border border-black/8 bg-white p-6 sm:rounded-[34px] sm:p-10">
+          <div className="rounded-2xl border border-[var(--ws-border)] bg-[var(--ws-surface-elevated)] p-6 sm:p-10">
             {submitted ? (
               <div role="status" aria-live="polite" className="py-6">
-                <div className="inline-flex h-12 w-12 items-center justify-center rounded-full bg-[#0071E3] text-white">
+                <div className="inline-flex h-12 w-12 items-center justify-center rounded-full bg-[var(--ws-ink-strong)] text-[var(--ws-bg)]">
                   <CheckCircle2 className="h-6 w-6" aria-hidden="true" />
                 </div>
-                <h3 className="ws-display mt-5 text-2xl font-bold text-[#1D1D1F] sm:text-3xl">
-                  Thanks for reaching out! Your enquiry has been received.
+                <h3 className="ws-display mt-5 text-2xl font-semibold text-[var(--ws-ink-strong)] sm:text-3xl">
+                  Thanks for reaching out. Your enquiry has been received.
                 </h3>
-                <p className="mt-3 text-base text-[#6E6E73]">
+                <p className="mt-3 text-sm text-[var(--ws-muted)] sm:text-base">
                   Reference ID:{' '}
-                  <span className="ws-tabular font-semibold text-[#1D1D1F]">
+                  <span className="ws-tabular font-semibold text-[var(--ws-ink-strong)]">
                     {submitted.referenceCode}
                   </span>{' '}
-                  &middot; Selected service:{' '}
-                  <span className="font-semibold text-[#1D1D1F]">{submitted.service}</span>
+                  &middot; Service:{' '}
+                  <span className="font-semibold text-[var(--ws-ink-strong)]">
+                    {submitted.service}
+                  </span>
                 </p>
-                <div className="mt-7 flex flex-wrap items-center gap-3">
+                <div className="mt-8 flex flex-wrap items-center gap-3">
                   <a
                     href={buildServiceWhatsAppUrl(submitted.service)}
                     target="_blank"
@@ -280,7 +275,7 @@ export function LeadForm() {
                     onClick={() =>
                       trackWebSastaEvent('whatsapp_click', { location: 'enquiry_success' })
                     }
-                    className="ws-btn ws-focus-light inline-flex items-center gap-2 rounded-full bg-[#0071E3] px-6 py-3.5 text-sm font-semibold text-white hover:bg-[#0077ED]"
+                    className="ws-focus inline-flex items-center gap-2 rounded-full bg-[var(--ws-pill-bg)] px-6 py-3 text-sm font-semibold text-[var(--ws-pill-ink)] hover:opacity-90"
                   >
                     <MessageCircle className="h-4 w-4" aria-hidden="true" />
                     Continue on WhatsApp
@@ -288,7 +283,7 @@ export function LeadForm() {
                   <button
                     type="button"
                     onClick={() => setSubmitted(null)}
-                    className="ws-btn ws-focus-light cursor-pointer rounded-full border border-black/15 px-5 py-3 text-sm font-semibold text-[#1D1D1F] hover:border-[#0071E3]"
+                    className="ws-focus cursor-pointer rounded-full border border-[var(--ws-border-strong)] px-5 py-3 text-sm font-medium text-[var(--ws-ink-strong)] hover:bg-[var(--ws-surface-hover)]"
                   >
                     Send Another Enquiry
                   </button>
@@ -314,15 +309,15 @@ export function LeadForm() {
                 {formError && (
                   <div
                     role="alert"
-                    className="rounded-2xl border border-red-200 bg-red-50 px-4 py-3 text-sm font-medium text-red-900"
+                    className="rounded-xl border border-red-400/35 bg-red-500/10 px-4 py-3 text-sm text-red-200"
                   >
                     <p>{formError}</p>
-                    <div className="mt-2.5 flex flex-wrap gap-2">
+                    <div className="mt-2.5">
                       <a
                         href={buildServiceWhatsAppUrl(form.service)}
                         target="_blank"
                         rel="noopener noreferrer"
-                        className="inline-flex items-center gap-1.5 rounded-full bg-[#1D1D1F] px-3.5 py-1.5 text-xs font-semibold text-white"
+                        className="inline-flex items-center gap-1.5 rounded-full bg-white px-4 py-1.5 text-xs font-semibold text-[#111]"
                       >
                         <MessageCircle className="h-3.5 w-3.5" aria-hidden="true" />
                         Continue on WhatsApp
@@ -335,9 +330,9 @@ export function LeadForm() {
                   <div>
                     <label
                       htmlFor="ws-full-name"
-                      className="block text-sm font-semibold text-[#1D1D1F]"
+                      className="block text-xs font-medium uppercase tracking-[0.12em] text-[var(--ws-muted)]"
                     >
-                      Full name <span className="text-red-700">*</span>
+                      Full name <span className="text-red-400">*</span>
                     </label>
                     <input
                       id="ws-full-name"
@@ -354,10 +349,10 @@ export function LeadForm() {
                       }
                       aria-invalid={Boolean(fieldErrors.fullName)}
                       aria-describedby={fieldErrors.fullName ? 'err-fullName' : undefined}
-                      className="ws-focus-light mt-1.5 w-full rounded-xl border border-black/12 bg-[#F5F5F7] px-4 py-3 text-sm text-[#1D1D1F] placeholder:text-[#86868B]"
+                      className={inputClassName}
                     />
                     {fieldErrors.fullName && (
-                      <p id="err-fullName" className="mt-1 text-xs font-medium text-red-700">
+                      <p id="err-fullName" className="mt-1.5 text-xs text-red-400">
                         {fieldErrors.fullName}
                       </p>
                     )}
@@ -366,9 +361,9 @@ export function LeadForm() {
                   <div>
                     <label
                       htmlFor="ws-business-name"
-                      className="block text-sm font-semibold text-[#1D1D1F]"
+                      className="block text-xs font-medium uppercase tracking-[0.12em] text-[var(--ws-muted)]"
                     >
-                      Business name <span className="text-red-700">*</span>
+                      Business name <span className="text-red-400">*</span>
                     </label>
                     <input
                       id="ws-business-name"
@@ -385,10 +380,10 @@ export function LeadForm() {
                       }
                       aria-invalid={Boolean(fieldErrors.businessName)}
                       aria-describedby={fieldErrors.businessName ? 'err-businessName' : undefined}
-                      className="ws-focus-light mt-1.5 w-full rounded-xl border border-black/12 bg-[#F5F5F7] px-4 py-3 text-sm text-[#1D1D1F] placeholder:text-[#86868B]"
+                      className={inputClassName}
                     />
                     {fieldErrors.businessName && (
-                      <p id="err-businessName" className="mt-1 text-xs font-medium text-red-700">
+                      <p id="err-businessName" className="mt-1.5 text-xs text-red-400">
                         {fieldErrors.businessName}
                       </p>
                     )}
@@ -397,8 +392,11 @@ export function LeadForm() {
 
                 <div className="grid grid-cols-1 gap-5 sm:grid-cols-2">
                   <div>
-                    <label htmlFor="ws-phone" className="block text-sm font-semibold text-[#1D1D1F]">
-                      Mobile / WhatsApp number <span className="text-red-700">*</span>
+                    <label
+                      htmlFor="ws-phone"
+                      className="block text-xs font-medium uppercase tracking-[0.12em] text-[var(--ws-muted)]"
+                    >
+                      Mobile / WhatsApp <span className="text-red-400">*</span>
                     </label>
                     <input
                       id="ws-phone"
@@ -413,10 +411,10 @@ export function LeadForm() {
                       onChange={(e) => setForm((prev) => ({ ...prev, phone: e.target.value }))}
                       aria-invalid={Boolean(fieldErrors.phone)}
                       aria-describedby={fieldErrors.phone ? 'err-phone' : undefined}
-                      className="ws-focus-light ws-tabular mt-1.5 w-full rounded-xl border border-black/12 bg-[#F5F5F7] px-4 py-3 text-sm text-[#1D1D1F] placeholder:text-[#86868B]"
+                      className={`${inputClassName} ws-tabular`}
                     />
                     {fieldErrors.phone && (
-                      <p id="err-phone" className="mt-1 text-xs font-medium text-red-700">
+                      <p id="err-phone" className="mt-1.5 text-xs text-red-400">
                         {fieldErrors.phone}
                       </p>
                     )}
@@ -425,9 +423,9 @@ export function LeadForm() {
                   <div>
                     <label
                       htmlFor="ws-service"
-                      className="block text-sm font-semibold text-[#1D1D1F]"
+                      className="block text-xs font-medium uppercase tracking-[0.12em] text-[var(--ws-muted)]"
                     >
-                      Required service <span className="text-red-700">*</span>
+                      Required service <span className="text-red-400">*</span>
                     </label>
                     <select
                       id="ws-service"
@@ -441,10 +439,14 @@ export function LeadForm() {
                           service: e.target.value as ServiceOption,
                         }))
                       }
-                      className="ws-focus-light mt-1.5 w-full rounded-xl border border-black/12 bg-[#F5F5F7] px-4 py-3 text-sm text-[#1D1D1F]"
+                      className={`${inputClassName} bg-[var(--ws-surface)]`}
                     >
                       {SERVICE_OPTIONS.map((option) => (
-                        <option key={option} value={option}>
+                        <option
+                          key={option}
+                          value={option}
+                          className="bg-[var(--ws-surface)] text-[var(--ws-ink-strong)]"
+                        >
                           {option}
                         </option>
                       ))}
@@ -454,8 +456,11 @@ export function LeadForm() {
 
                 <div className="grid grid-cols-1 gap-5 sm:grid-cols-2">
                   <div>
-                    <label htmlFor="ws-email" className="block text-sm font-semibold text-[#1D1D1F]">
-                      Email address <span className="font-normal text-[#6E6E73]">(optional)</span>
+                    <label
+                      htmlFor="ws-email"
+                      className="block text-xs font-medium uppercase tracking-[0.12em] text-[var(--ws-muted)]"
+                    >
+                      Email address <span className="lowercase text-[var(--ws-subtle)]">(optional)</span>
                     </label>
                     <input
                       id="ws-email"
@@ -468,10 +473,10 @@ export function LeadForm() {
                       onChange={(e) => setForm((prev) => ({ ...prev, email: e.target.value }))}
                       aria-invalid={Boolean(fieldErrors.email)}
                       aria-describedby={fieldErrors.email ? 'err-email' : undefined}
-                      className="ws-focus-light mt-1.5 w-full rounded-xl border border-black/12 bg-[#F5F5F7] px-4 py-3 text-sm text-[#1D1D1F] placeholder:text-[#86868B]"
+                      className={inputClassName}
                     />
                     {fieldErrors.email && (
-                      <p id="err-email" className="mt-1 text-xs font-medium text-red-700">
+                      <p id="err-email" className="mt-1.5 text-xs text-red-400">
                         {fieldErrors.email}
                       </p>
                     )}
@@ -480,21 +485,30 @@ export function LeadForm() {
                   <div>
                     <label
                       htmlFor="ws-budget"
-                      className="block text-sm font-semibold text-[#1D1D1F]"
+                      className="block text-xs font-medium uppercase tracking-[0.12em] text-[var(--ws-muted)]"
                     >
                       Estimated budget{' '}
-                      <span className="font-normal text-[#6E6E73]">(optional)</span>
+                      <span className="lowercase text-[var(--ws-subtle)]">(optional)</span>
                     </label>
                     <select
                       id="ws-budget"
                       name="budget"
                       value={form.budget}
                       onChange={(e) => setForm((prev) => ({ ...prev, budget: e.target.value }))}
-                      className="ws-focus-light mt-1.5 w-full rounded-xl border border-black/12 bg-[#F5F5F7] px-4 py-3 text-sm text-[#1D1D1F]"
+                      className={`${inputClassName} bg-[var(--ws-surface)]`}
                     >
-                      <option value="">Select budget range</option>
+                      <option
+                        value=""
+                        className="bg-[var(--ws-surface)] text-[var(--ws-ink-strong)]"
+                      >
+                        Select budget range
+                      </option>
                       {BUDGET_OPTIONS.map((option) => (
-                        <option key={option} value={option}>
+                        <option
+                          key={option}
+                          value={option}
+                          className="bg-[var(--ws-surface)] text-[var(--ws-ink-strong)]"
+                        >
                           {option}
                         </option>
                       ))}
@@ -505,10 +519,10 @@ export function LeadForm() {
                 <div>
                   <label
                     htmlFor="ws-website-ig"
-                    className="block text-sm font-semibold text-[#1D1D1F]"
+                    className="block text-xs font-medium uppercase tracking-[0.12em] text-[var(--ws-muted)]"
                   >
-                    Existing website or Instagram URL{' '}
-                    <span className="font-normal text-[#6E6E73]">(optional)</span>
+                    Website or Instagram URL{' '}
+                    <span className="lowercase text-[var(--ws-subtle)]">(optional)</span>
                   </label>
                   <input
                     id="ws-website-ig"
@@ -521,41 +535,40 @@ export function LeadForm() {
                       setForm((prev) => ({ ...prev, websiteOrInstagram: e.target.value }))
                     }
                     aria-invalid={Boolean(fieldErrors.websiteOrInstagram)}
-                    className="ws-focus-light mt-1.5 w-full rounded-xl border border-black/12 bg-[#F5F5F7] px-4 py-3 text-sm text-[#1D1D1F] placeholder:text-[#86868B]"
+                    className={inputClassName}
                   />
-                  {fieldErrors.websiteOrInstagram && (
-                    <p className="mt-1 text-xs font-medium text-red-700">
-                      {fieldErrors.websiteOrInstagram}
-                    </p>
-                  )}
                 </div>
 
                 <div>
                   <label
                     htmlFor="ws-requirements"
-                    className="block text-sm font-semibold text-[#1D1D1F]"
+                    className="block text-xs font-medium uppercase tracking-[0.12em] text-[var(--ws-muted)]"
                   >
-                    Project or tech support details{' '}
-                    <span className="font-normal text-[#6E6E73]">(optional)</span>
+                    Project or support details{' '}
+                    <span className="lowercase text-[var(--ws-subtle)]">(optional)</span>
                   </label>
                   <textarea
                     id="ws-requirements"
                     name="requirements"
                     rows={4}
                     maxLength={2000}
-                    placeholder="Share what your business offers, pages or features you need, or any tech support issue."
+                    placeholder="Share your business type, pages or features needed, or any technical issue."
                     value={form.requirements}
                     onChange={(e) =>
                       setForm((prev) => ({ ...prev, requirements: e.target.value }))
                     }
-                    className="ws-focus-light mt-1.5 w-full rounded-xl border border-black/12 bg-[#F5F5F7] px-4 py-3 text-sm text-[#1D1D1F] placeholder:text-[#86868B]"
+                    className={inputClassName}
                   />
                 </div>
 
-                <p className="text-xs leading-relaxed text-[#6E6E73]">
+                <p className="text-xs leading-relaxed text-[var(--ws-subtle)]">
                   By submitting this form, you request a project response from WebSasta via phone,
-                  WhatsApp or email. We do not send promotional spam. Read our{' '}
-                  <Link href="/websasta/privacy" className="font-semibold text-[#0071E3] underline">
+                  WhatsApp or email. Read our{' '}
+                  <Link
+                    href="/websasta/privacy"
+                    prefetch={false}
+                    className="text-[var(--ws-ink-strong)] underline"
+                  >
                     Privacy Policy
                   </Link>
                   .
@@ -564,7 +577,7 @@ export function LeadForm() {
                 <button
                   type="submit"
                   disabled={submitting}
-                  className="ws-btn ws-focus-light flex w-full cursor-pointer items-center justify-center gap-2 rounded-full bg-[#0071E3] px-7 py-4 text-sm font-semibold text-white hover:bg-[#0077ED] disabled:cursor-not-allowed disabled:opacity-60 sm:text-base"
+                  className="ws-focus flex w-full cursor-pointer items-center justify-center gap-2 rounded-full bg-[var(--ws-pill-bg)] px-7 py-4 text-sm font-semibold text-[var(--ws-pill-ink)] transition-all duration-200 hover:opacity-90 active:scale-[0.98] disabled:cursor-not-allowed disabled:opacity-60 sm:text-base"
                 >
                   {submitting ? 'Sending Enquiry...' : 'Submit Enquiry'}
                   {!submitting && <ArrowUpRight className="h-4 w-4" aria-hidden="true" />}

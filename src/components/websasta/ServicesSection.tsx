@@ -1,50 +1,114 @@
-import { SERVICES } from '@/lib/websasta/config';
-import { Reveal } from './Reveal';
+'use client';
+
+import {
+  ArrowUpRight,
+  Code2,
+  Globe,
+  Layers,
+  LayoutTemplate,
+  PenTool,
+  RefreshCw,
+  ShoppingBag,
+  Wrench,
+} from 'lucide-react';
+import { SERVICES, type ServiceOption } from '@/lib/websasta/config';
+import { ScrollReveal } from './ScrollReveal';
+
+const SERVICE_ICONS = [
+  LayoutTemplate,
+  Globe,
+  PenTool,
+  RefreshCw,
+  Code2,
+  ShoppingBag,
+  Wrench,
+];
 
 export function ServicesSection() {
+  function handleSelectService(service: ServiceOption) {
+    window.dispatchEvent(
+      new CustomEvent('websasta:select-service', {
+        detail: { service },
+      })
+    );
+    document.getElementById('enquiry')?.scrollIntoView({ behavior: 'smooth' });
+  }
+
   return (
     <section
       id="services"
-      aria-labelledby="services-heading"
-      className="bg-[#0B223F] py-20 text-[#F3F7FD] sm:py-24 lg:py-28"
+      className="overflow-x-clip bg-[var(--ws-bg)] py-24 text-[var(--ws-ink)] sm:py-32"
     >
-      <div className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
-        <div className="max-w-3xl">
-          <p className="text-xs font-semibold uppercase tracking-[0.18em] text-[#60A5FA]">
-            Services &amp; Tech Support
+      {/* Section Header */}
+      <div className="mx-auto flex max-w-[1320px] flex-wrap items-end justify-between gap-6 px-4 pb-12 sm:px-6 sm:pb-16 lg:px-8">
+        <div>
+          <p className="text-[12px] font-medium uppercase tracking-[0.18em] text-[var(--ws-subtle)]">
+            02 &middot; Capabilities
           </p>
-          <h2
-            id="services-heading"
-            className="ws-display mt-3 text-[clamp(2rem,4.6vw,3.5rem)] font-bold leading-[1.04] tracking-[-0.03em] text-white"
-          >
-            Everything your business needs to look sharp and stay online.
+          <h2 className="ws-display mt-3 text-[38px] font-medium leading-[0.95] tracking-[-0.04em] text-[var(--ws-ink-strong)] sm:text-[56px] lg:text-[72px]">
+            <ScrollReveal variant="word-mask">Our Services</ScrollReveal>
           </h2>
         </div>
 
-        <div className="mt-14 border-t border-white/12">
-          {SERVICES.map((service, index) => (
-            <Reveal key={service.number} delayMs={index * 50}>
-              <div className="grid grid-cols-1 gap-4 border-b border-white/12 py-8 sm:py-9 md:grid-cols-12 md:items-center md:gap-8">
-                <div className="min-w-0 md:col-span-3">
-                  <span className="ws-display ws-tabular text-4xl font-bold tracking-tight text-[#60A5FA] sm:text-5xl">
-                    {service.number}
-                  </span>
+        <a
+          href="#enquiry"
+          className="ws-focus group inline-flex items-center gap-2 rounded-full border border-[var(--ws-border-strong)] px-6 py-2.5 text-sm font-medium text-[var(--ws-ink-strong)] transition-all duration-200 hover:bg-[var(--ws-ink-strong)] hover:text-[var(--ws-bg)]"
+        >
+          Start a Project
+          <ArrowUpRight
+            className="h-4 w-4 transition-transform duration-200 group-hover:translate-x-0.5 group-hover:-translate-y-0.5"
+            aria-hidden="true"
+          />
+        </a>
+      </div>
+
+      {/* Full-Width Stacked Hairline Rows matching Kokabe alternating slide-in + hover sweep */}
+      <div className="border-t border-[var(--ws-border)]">
+        {SERVICES.map((service, idx) => {
+          const IconComponent = SERVICE_ICONS[idx % SERVICE_ICONS.length] || Layers;
+          return (
+            <ScrollReveal
+              key={service.number}
+              variant={idx % 2 === 0 ? 'left' : 'right'}
+              delayMs={idx * 45}
+            >
+              <button
+                type="button"
+                onClick={() => handleSelectService(service.serviceOption)}
+                className="ws-focus group block w-full border-b border-[var(--ws-border)] text-left transition-colors duration-300 hover:bg-[var(--ws-surface-hover)]"
+              >
+                <div className="mx-auto flex max-w-[1320px] flex-col gap-5 px-4 py-7 sm:px-6 sm:py-9 lg:flex-row lg:items-center lg:gap-8 lg:px-8">
+                  {/* Left Oversized Display Title */}
+                  <div className="flex min-w-0 flex-1 items-baseline gap-4 transition-transform duration-300 ease-out group-hover:translate-x-2">
+                    <span className="ws-tabular text-xs font-medium tracking-[0.16em] text-[var(--ws-subtle)]">
+                      {service.number}
+                    </span>
+                    <h3 className="ws-display text-[32px] font-medium leading-[0.95] tracking-[-0.04em] text-[var(--ws-ink-strong)] transition-colors duration-300 group-hover:text-[var(--ws-accent)] sm:text-[54px] lg:text-[74px]">
+                      {service.title}
+                    </h3>
+                  </div>
+
+                  {/* Right Description + Circular Badge matching Kokabe */}
+                  <div className="flex items-center justify-between gap-6 lg:w-[480px] lg:shrink-0 lg:justify-end">
+                    <p className="max-w-[36ch] text-sm leading-relaxed text-[var(--ws-muted)] lg:text-right lg:text-[15px]">
+                      {service.summary}
+                    </p>
+                    <span className="inline-flex h-12 w-12 shrink-0 items-center justify-center rounded-full border border-[var(--ws-border)] text-[var(--ws-ink-strong)] transition-all duration-300 group-hover:scale-105 group-hover:border-[var(--ws-border-strong)] group-hover:bg-[var(--ws-ink-strong)] group-hover:text-[var(--ws-bg)] sm:h-[60px] sm:w-[60px]">
+                      <IconComponent className="h-5 w-5" aria-hidden="true" />
+                    </span>
+                  </div>
                 </div>
-                <div className="min-w-0 md:col-span-9">
-                  <h3 className="ws-display text-xl font-semibold tracking-tight text-white sm:text-2xl">
-                    {service.title}
-                  </h3>
-                  <p className="mt-2 max-w-2xl text-base leading-relaxed text-[#CBD5E1]">
-                    {service.summary}
-                  </p>
-                  {service.note && (
-                    <p className="mt-2 text-sm font-medium text-[#93C5FD]">{service.note}</p>
-                  )}
-                </div>
-              </div>
-            </Reveal>
-          ))}
-        </div>
+              </button>
+            </ScrollReveal>
+          );
+        })}
+      </div>
+
+      <div className="mx-auto mt-6 max-w-[1320px] px-4 sm:px-6 lg:px-8">
+        <p className="text-xs text-[var(--ws-subtle)]">
+          Custom development, unlimited builds, and e-commerce projects are scoped individually with
+          a clear upfront quotation. Tap any service above to preselect it in the enquiry form.
+        </p>
       </div>
     </section>
   );

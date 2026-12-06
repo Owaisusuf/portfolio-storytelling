@@ -1,7 +1,7 @@
 'use client';
 
 import { useState } from 'react';
-import { Minus, Plus } from 'lucide-react';
+import { ArrowUpRight, Minus, Plus } from 'lucide-react';
 import { FAQS } from '@/lib/websasta/config';
 
 export function FAQSection() {
@@ -9,61 +9,70 @@ export function FAQSection() {
 
   return (
     <section
-      id="faq"
-      aria-labelledby="faq-heading"
-      className="bg-white py-20 text-[#1D1D1F] sm:py-24 lg:py-28"
+      id="faqs"
+      className="border-b border-[var(--ws-border)] bg-[var(--ws-bg)] py-20 text-[var(--ws-ink)] sm:py-24"
     >
-      <div className="mx-auto grid max-w-6xl grid-cols-1 gap-10 px-4 sm:px-6 lg:grid-cols-12 lg:px-8">
-        <div className="min-w-0 lg:col-span-4">
-          <p className="text-xs font-semibold uppercase tracking-[0.18em] text-[#0071E3]">
-            Frequently Asked Questions
-          </p>
-          <h2
-            id="faq-heading"
-            className="ws-display mt-3 text-[clamp(2rem,4vw,3rem)] font-bold leading-[1.06] tracking-[-0.03em] text-[#1D1D1F]"
-          >
-            Clear answers before we start.
+      <div className="mx-auto max-w-[1320px] px-4 sm:px-6 lg:px-8">
+        <div className="mx-auto max-w-2xl text-center">
+          <h2 className="ws-display text-[32px] font-bold leading-none tracking-[-0.04em] text-[var(--ws-ink-strong)] sm:text-[46px]">
+            Ask Us Anything
           </h2>
+          <p className="mt-4 text-sm leading-relaxed text-[var(--ws-muted)] sm:text-base">
+            Clear answers on pricing, turnaround, revisions, custom builds, and technical support.
+          </p>
         </div>
 
-        <div className="min-w-0 border-t border-black/10 lg:col-span-8">
-          {FAQS.map((item, idx) => {
+        {/* Centered 660px Accordion Stack matching Kokabe .kok-home-faqs */}
+        <div className="mx-auto mt-12 max-w-[680px] space-y-3">
+          {FAQS.map((faq, idx) => {
             const isOpen = openIndex === idx;
-            const panelId = `faq-panel-${idx}`;
-            const buttonId = `faq-button-${idx}`;
-
             return (
-              <div key={item.question} className="border-b border-black/10">
-                <h3>
-                  <button
-                    id={buttonId}
-                    type="button"
-                    aria-expanded={isOpen}
-                    aria-controls={panelId}
-                    onClick={() => setOpenIndex(isOpen ? null : idx)}
-                    className="ws-focus-light flex w-full cursor-pointer items-center justify-between gap-4 py-5 text-left text-base font-semibold text-[#1D1D1F] sm:py-6 sm:text-lg"
-                  >
-                    <span>{item.question}</span>
-                    <span
-                      className="inline-flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-[#F5F5F7] text-[#1D1D1F]"
-                      aria-hidden="true"
-                    >
-                      {isOpen ? <Minus className="h-4 w-4" /> : <Plus className="h-4 w-4" />}
-                    </span>
-                  </button>
-                </h3>
-                <div
-                  id={panelId}
-                  role="region"
-                  aria-labelledby={buttonId}
-                  hidden={!isOpen}
-                  className="pb-6 pr-10 text-sm leading-relaxed text-[#6E6E73] sm:text-base"
+              <div
+                key={faq.question}
+                className="rounded-2xl border border-[var(--ws-border)] bg-[var(--ws-surface-elevated)] transition-colors duration-200"
+              >
+                <button
+                  type="button"
+                  aria-expanded={isOpen}
+                  aria-controls={`faq-panel-${idx}`}
+                  onClick={() => setOpenIndex(isOpen ? null : idx)}
+                  className="ws-focus flex w-full items-center justify-between gap-4 px-5 py-4.5 text-left sm:px-6 sm:py-5"
                 >
-                  {item.answer}
-                </div>
+                  <span className="ws-display text-base font-medium leading-snug tracking-[-0.02em] text-[var(--ws-ink-strong)] sm:text-[20px]">
+                    {faq.question}
+                  </span>
+                  <span
+                    aria-hidden="true"
+                    className="inline-flex h-8 w-8 shrink-0 items-center justify-center rounded-full border border-[var(--ws-border-strong)] text-[var(--ws-ink-strong)]"
+                  >
+                    {isOpen ? <Minus className="h-3.5 w-3.5" /> : <Plus className="h-3.5 w-3.5" />}
+                  </span>
+                </button>
+
+                {isOpen && (
+                  <div
+                    id={`faq-panel-${idx}`}
+                    className="px-5 pb-5 pt-0 text-sm leading-relaxed text-[var(--ws-muted)] sm:px-6"
+                  >
+                    {faq.answer}
+                  </div>
+                )}
               </div>
             );
           })}
+        </div>
+
+        <div className="mt-12 text-center">
+          <a
+            href="#enquiry"
+            className="ws-focus group inline-flex items-center gap-2 rounded-full border border-[var(--ws-border-strong)] px-7 py-3 text-sm font-medium text-[var(--ws-ink-strong)] transition-all duration-200 hover:bg-[var(--ws-ink-strong)] hover:text-[var(--ws-bg)] active:scale-[0.97]"
+          >
+            Start a Project
+            <ArrowUpRight
+              className="h-4 w-4 transition-transform duration-200 group-hover:translate-x-0.5 group-hover:-translate-y-0.5"
+              aria-hidden="true"
+            />
+          </a>
         </div>
       </div>
     </section>

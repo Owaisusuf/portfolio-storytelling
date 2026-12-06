@@ -1,215 +1,114 @@
 'use client';
 
-import { ArrowUpRight, Check, Infinity as InfinityIcon, MessageCircle } from 'lucide-react';
-import { trackWebSastaEvent } from '@/lib/websasta/analytics';
+import { ArrowUpRight, Check } from 'lucide-react';
 import {
-  buildServiceWhatsAppUrl,
   PRICING_CONDITIONS,
   PRICING_PACKAGES,
-  UNLIMITED_CAPABILITIES,
   type ServiceOption,
 } from '@/lib/websasta/config';
-import { Reveal } from './Reveal';
-
-function selectServiceAndScroll(service: ServiceOption) {
-  trackWebSastaEvent('pricing_cta_click', { service });
-  window.dispatchEvent(
-    new CustomEvent('websasta:select-service', {
-      detail: { service },
-    })
-  );
-  const el = document.getElementById('enquiry');
-  if (el) {
-    el.scrollIntoView({ behavior: 'smooth', block: 'start' });
-  }
-}
+import { ScrollReveal } from './ScrollReveal';
 
 export function PricingSection() {
+  function handleChoosePackage(service: ServiceOption) {
+    window.dispatchEvent(
+      new CustomEvent('websasta:select-service', {
+        detail: { service },
+      })
+    );
+    document.getElementById('enquiry')?.scrollIntoView({ behavior: 'smooth' });
+  }
+
   return (
     <section
       id="pricing"
-      aria-labelledby="pricing-heading"
-      className="bg-white py-20 text-[#1D1D1F] sm:py-24 lg:py-28"
+      className="border-b border-[var(--ws-border)] bg-[var(--ws-bg)] py-20 text-[var(--ws-ink)] sm:py-28"
     >
-      <div className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
-        <div className="grid grid-cols-1 gap-6 lg:grid-cols-12 lg:items-end">
-          <div className="min-w-0 lg:col-span-7">
-            <p className="text-xs font-semibold uppercase tracking-[0.18em] text-[#0071E3]">
-              Transparent &amp; Scalable Plans
+      <div className="mx-auto max-w-[1320px] px-4 sm:px-6 lg:px-8">
+        <div className="flex flex-wrap items-end justify-between gap-6 pb-12 sm:pb-16">
+          <div>
+            <p className="text-[12px] font-medium uppercase tracking-[0.18em] text-[var(--ws-subtle)]">
+              03 &middot; Transparent Scope
             </p>
-            <h2
-              id="pricing-heading"
-              className="ws-display mt-3 text-[clamp(2rem,4.6vw,3.5rem)] font-bold leading-[1.04] tracking-[-0.03em] text-[#1D1D1F]"
-            >
-              Premium look.
-              <br />
-              Practical pricing.
+            <h2 className="ws-display mt-3 text-[38px] font-medium leading-[0.95] tracking-[-0.04em] text-[var(--ws-ink-strong)] sm:text-[56px] lg:text-[72px]">
+              <ScrollReveal variant="word-mask">Honest Pricing</ScrollReveal>
             </h2>
           </div>
-          <div className="min-w-0 lg:col-span-5 lg:text-right">
-            <p className="text-sm leading-relaxed text-[#6E6E73] sm:text-base">
-              Start at ₹999 or scale to unlimited pages, online stores, bug fixes and ongoing tech
-              support — every requirement is covered.
-            </p>
-          </div>
+
+          <p className="max-w-md text-sm leading-relaxed text-[var(--ws-muted)]">
+            Clear starting packages without artificial urgency or hidden charges. Every custom scope
+            is confirmed in writing before work begins.
+          </p>
         </div>
 
-        <div className="mt-12 grid grid-cols-1 gap-6 md:grid-cols-2 xl:grid-cols-4 xl:items-stretch">
-          {PRICING_PACKAGES.map((pkg, index) => {
-            const isFeatured = Boolean(pkg.featured);
-            return (
-              <Reveal key={pkg.id} delayMs={index * 55} className="flex">
-                <article
-                  className={`flex w-full flex-col justify-between rounded-[26px] p-6 sm:p-7 ${
-                    isFeatured
-                      ? 'bg-[#0B223F] text-white shadow-[0_24px_48px_-16px_rgba(11,34,63,0.3)]'
-                      : 'border border-[#0B223F]/10 bg-[#F3F7FD] text-[#0F1B2D]'
+        {/* Hairline Editorial Pricing Ledger Grid */}
+        <div className="grid grid-cols-1 border-l border-t border-[var(--ws-border)] md:grid-cols-2 lg:grid-cols-4">
+          {PRICING_PACKAGES.map((pkg) => (
+            <div
+              key={pkg.id}
+              className="flex flex-col justify-between border-b border-r border-[var(--ws-border)] bg-[var(--ws-surface-elevated)] p-6 transition-colors duration-200 hover:bg-[var(--ws-surface-hover)] sm:p-7"
+            >
+              <div>
+                <div className="flex items-center justify-between gap-2 text-[11px] uppercase tracking-[0.16em]">
+                  <span className="text-[var(--ws-subtle)]">{pkg.delivery}</span>
+                  {pkg.badge && (
+                    <span className="border border-[var(--ws-border-strong)] px-2 py-0.5 text-[10px] font-semibold text-[var(--ws-ink-strong)]">
+                      {pkg.badge}
+                    </span>
+                  )}
+                </div>
+
+                <h3 className="ws-display mt-5 text-2xl font-semibold tracking-tight text-[var(--ws-ink-strong)]">
+                  {pkg.title}
+                </h3>
+
+                <div className="mt-4 flex items-baseline gap-2 border-b border-[var(--ws-border)] pb-5">
+                  <span className="text-xs text-[var(--ws-subtle)]">{pkg.pricePrefix}</span>
+                  <span className="ws-display ws-tabular text-4xl font-semibold tracking-[-0.04em] text-[var(--ws-ink-strong)]">
+                    {pkg.priceLabel}
+                  </span>
+                </div>
+
+                <ul className="mt-5 space-y-2.5 text-sm text-[var(--ws-muted)]">
+                  {pkg.features.map((feat) => (
+                    <li key={feat} className="flex items-start gap-2.5">
+                      <Check
+                        className="mt-1 h-3.5 w-3.5 shrink-0 text-[var(--ws-ink-strong)]"
+                        aria-hidden="true"
+                      />
+                      <span>{feat}</span>
+                    </li>
+                  ))}
+                </ul>
+              </div>
+
+              <div className="mt-8 pt-2">
+                <button
+                  type="button"
+                  onClick={() => handleChoosePackage(pkg.serviceOption)}
+                  className={`ws-focus group flex w-full items-center justify-between rounded-full px-5 py-3 text-xs font-semibold uppercase tracking-[0.12em] transition-all duration-200 active:scale-[0.98] ${
+                    pkg.featured
+                      ? 'bg-[var(--ws-pill-bg)] text-[var(--ws-pill-ink)] hover:opacity-90'
+                      : 'border border-[var(--ws-border-strong)] text-[var(--ws-ink-strong)] hover:bg-[var(--ws-ink-strong)] hover:text-[var(--ws-bg)]'
                   }`}
                 >
-                  <div>
-                    <div className="flex items-center justify-between gap-2">
-                      <h3 className="ws-display text-lg font-bold tracking-tight">{pkg.title}</h3>
-                      <span
-                        className={`rounded-full px-2.5 py-1 text-[11px] font-semibold ${
-                          isFeatured
-                            ? 'bg-[#1668E3] text-white'
-                            : 'border border-black/10 bg-white text-[#1D1D1F]'
-                        }`}
-                      >
-                        {pkg.badge || pkg.delivery}
-                      </span>
-                    </div>
-
-                    <div className="mt-5 border-b border-current/12 pb-5">
-                      <p
-                        className={`text-xs font-medium uppercase tracking-[0.12em] ${
-                          isFeatured ? 'text-[#A1A1A6]' : 'text-[#6E6E73]'
-                        }`}
-                      >
-                        {pkg.pricePrefix}
-                      </p>
-                      <div className="mt-1 flex items-baseline justify-between gap-2">
-                        <p className="ws-display ws-tabular text-4xl font-bold tracking-[-0.03em]">
-                          {pkg.priceLabel}
-                        </p>
-                        <span
-                          className={`text-xs font-medium ${
-                            isFeatured ? 'text-[#A1A1A6]' : 'text-[#6E6E73]'
-                          }`}
-                        >
-                          {pkg.delivery}
-                        </span>
-                      </div>
-                    </div>
-
-                    <ul className="mt-5 space-y-2.5">
-                      {pkg.features.map((feat) => (
-                        <li key={feat} className="flex items-start gap-2.5 text-sm leading-snug">
-                          <Check
-                            className={`mt-0.5 h-4 w-4 shrink-0 ${
-                              isFeatured ? 'text-[#2997FF]' : 'text-[#0071E3]'
-                            }`}
-                            aria-hidden="true"
-                          />
-                          <span className={isFeatured ? 'text-white/90' : 'text-[#1D1D1F]/90'}>
-                            {feat}
-                          </span>
-                        </li>
-                      ))}
-                    </ul>
-                  </div>
-
-                  <div className="mt-7 space-y-2.5">
-                    <button
-                      type="button"
-                      onClick={() => selectServiceAndScroll(pkg.serviceOption)}
-                      className={`ws-btn ws-focus-light flex w-full cursor-pointer items-center justify-center gap-2 rounded-full px-5 py-3 text-sm font-semibold ${
-                        isFeatured
-                          ? 'bg-[#0071E3] text-white hover:bg-[#0077ED]'
-                          : 'bg-[#1D1D1F] text-white hover:bg-[#0071E3]'
-                      }`}
-                    >
-                      {pkg.ctaLabel}
-                      <ArrowUpRight className="h-4 w-4" aria-hidden="true" />
-                    </button>
-
-                    <a
-                      href={buildServiceWhatsAppUrl(pkg.title)}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      onClick={() =>
-                        trackWebSastaEvent('whatsapp_click', { location: `pricing_${pkg.id}` })
-                      }
-                      className={`ws-btn flex w-full items-center justify-center gap-2 rounded-full border px-4 py-2.5 text-xs font-semibold ${
-                        isFeatured
-                          ? 'border-white/18 text-[#A1A1A6] hover:border-white/40 hover:text-white'
-                          : 'border-black/12 bg-white text-[#1D1D1F] hover:border-[#0071E3] hover:text-[#0071E3]'
-                      }`}
-                    >
-                      <MessageCircle className="h-3.5 w-3.5" aria-hidden="true" />
-                      WhatsApp about {pkg.title}
-                    </a>
-                  </div>
-                </article>
-              </Reveal>
-            );
-          })}
-        </div>
-
-        {/* Custom Unlimited & Tech Support Card */}
-        <div className="mt-10 rounded-[28px] bg-[#0B223F] p-7 text-white sm:p-10">
-          <div className="grid grid-cols-1 items-center gap-8 lg:grid-cols-12">
-            <div className="min-w-0 lg:col-span-5">
-              <div className="inline-flex items-center gap-2 text-xs font-semibold uppercase tracking-[0.14em] text-[#60A5FA]">
-                <InfinityIcon className="h-4 w-4" aria-hidden="true" />
-                Unlimited Scale &amp; Support
+                  <span>{pkg.ctaLabel}</span>
+                  <ArrowUpRight
+                    className="h-4 w-4 transition-transform duration-200 group-hover:translate-x-0.5 group-hover:-translate-y-0.5"
+                    aria-hidden="true"
+                  />
+                </button>
               </div>
-              <h3 className="ws-display mt-3 text-2xl font-bold tracking-tight sm:text-3xl">
-                Need unlimited pages, e-commerce or tech support?
-              </h3>
-              <p className="mt-2.5 text-sm leading-relaxed text-[#CBD5E1] sm:text-base">
-                No project is too small or too complex. Tell us what you need and get a clean,
-                itemised quotation.
-              </p>
-              <button
-                type="button"
-                onClick={() => selectServiceAndScroll('Custom / Unlimited Website')}
-                className="ws-btn ws-focus-dark mt-6 inline-flex cursor-pointer items-center gap-2 rounded-full bg-[#1668E3] px-6 py-3 text-sm font-semibold text-white hover:bg-[#3B82F6]"
-              >
-                Request Custom Quote
-                <ArrowUpRight className="h-4 w-4" aria-hidden="true" />
-              </button>
             </div>
-
-            <ul className="grid min-w-0 grid-cols-1 gap-2.5 sm:grid-cols-2 lg:col-span-7">
-              {UNLIMITED_CAPABILITIES.map((cap) => (
-                <li
-                  key={cap}
-                  className="flex items-center gap-2.5 rounded-2xl border border-white/12 bg-[#113159] px-4 py-3 text-sm font-medium text-white"
-                >
-                  <Check className="h-4 w-4 shrink-0 text-[#60A5FA]" aria-hidden="true" />
-                  <span>{cap}</span>
-                </li>
-              ))}
-            </ul>
-          </div>
+          ))}
         </div>
 
-        <div className="mt-8 rounded-2xl border border-black/8 bg-[#F5F5F7] p-6 sm:p-7">
-          <h3 className="ws-display text-xs font-bold uppercase tracking-[0.14em] text-[#1D1D1F]">
-            Pricing Conditions
-          </h3>
-          <ul className="mt-3 grid grid-cols-1 gap-2 text-sm text-[#6E6E73] sm:grid-cols-2">
-            {PRICING_CONDITIONS.map((condition) => (
-              <li key={condition} className="flex items-start gap-2">
-                <span
-                  className="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-[#0071E3]"
-                  aria-hidden="true"
-                />
-                <span>{condition}</span>
-              </li>
-            ))}
-          </ul>
+        {/* Disclosure Strip */}
+        <div className="mt-8 grid grid-cols-1 gap-3 border border-[var(--ws-border)] bg-[var(--ws-surface-elevated)] p-5 text-xs text-[var(--ws-muted)] sm:grid-cols-2 lg:grid-cols-4">
+          {PRICING_CONDITIONS.map((note) => (
+            <p key={note} className="leading-relaxed">
+              &mdash; {note}
+            </p>
+          ))}
         </div>
       </div>
     </section>

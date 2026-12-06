@@ -14,18 +14,18 @@ export const metadata: Metadata = {
 
 export default function WebSastaPrivacyPage() {
   return (
-    <div className="min-h-screen bg-[#F5F5F7] text-[#1D1D1F]">
-      <header className="border-b border-black/8 bg-white">
-        <div className="mx-auto flex h-14 max-w-4xl items-center justify-between px-4 sm:px-6">
+    <div className="min-h-screen bg-[var(--ws-bg)] text-[var(--ws-ink)]">
+      <header className="border-b border-[var(--ws-border)]">
+        <div className="mx-auto flex h-16 max-w-4xl items-center justify-between px-4 sm:px-6">
           <Link
-            href="/websasta"
-            className="ws-display ws-focus-light text-lg font-bold tracking-tight text-[#1D1D1F]"
+            href="/"
+            className="ws-display ws-focus text-xl font-bold tracking-[-0.04em] text-[var(--ws-ink-strong)]"
           >
-            websasta<span className="text-[#0071E3]">.</span>
+            websasta<span className="text-[var(--ws-accent)]">.</span>
           </Link>
           <Link
-            href="/websasta"
-            className="ws-focus-light inline-flex items-center gap-2 text-sm font-medium text-[#6E6E73] hover:text-[#1D1D1F]"
+            href="/"
+            className="ws-focus inline-flex items-center gap-2 text-sm font-medium text-[var(--ws-muted)] hover:text-[var(--ws-ink-strong)]"
           >
             <ArrowLeft className="h-4 w-4" aria-hidden="true" />
             Back to WebSasta
@@ -34,18 +34,21 @@ export default function WebSastaPrivacyPage() {
       </header>
 
       <main className="mx-auto max-w-4xl px-4 py-14 sm:px-6 sm:py-20">
-        <p className="text-xs font-semibold uppercase tracking-[0.18em] text-[#0071E3]">Legal</p>
-        <h1 className="ws-display mt-3 text-3xl font-bold tracking-tight sm:text-5xl">
+        <p className="text-xs font-medium uppercase tracking-[0.18em] text-[var(--ws-subtle)]">
+          Legal
+        </p>
+        <h1 className="ws-display mt-3 text-3xl font-semibold tracking-[-0.03em] text-[var(--ws-ink-strong)] sm:text-5xl">
           Privacy Policy
         </h1>
-        <p className="mt-4 text-sm text-[#6E6E73]">
+        <p className="mt-4 text-sm text-[var(--ws-muted)]">
           Applies to enquiries and services offered via{' '}
-          <span className="font-medium text-[#1D1D1F]">owaisism.in/websasta</span>.
+          <span className="font-medium text-[var(--ws-ink-strong)]">owaisism.in</span> and{' '}
+          <span className="font-medium text-[var(--ws-ink-strong)]">owaisism.in/websasta</span>.
         </p>
 
-        <div className="mt-10 space-y-8 border-t border-black/10 pt-10 text-sm leading-relaxed text-[#6E6E73] sm:text-base">
+        <div className="mt-10 space-y-8 border-t border-[var(--ws-border)] pt-10 text-sm leading-relaxed text-[var(--ws-muted)] sm:text-base">
           <section>
-            <h2 className="ws-display text-xl font-semibold text-[#1D1D1F]">
+            <h2 className="ws-display text-xl font-semibold text-[var(--ws-ink-strong)]">
               1. Information We Collect
             </h2>
             <p className="mt-2">
@@ -58,19 +61,20 @@ export default function WebSastaPrivacyPage() {
           </section>
 
           <section>
-            <h2 className="ws-display text-xl font-semibold text-[#1D1D1F]">
+            <h2 className="ws-display text-xl font-semibold text-[var(--ws-ink-strong)]">
               2. How We Use Information
             </h2>
             <p className="mt-2">
-              Your details are sent directly to <span className="text-[#1D1D1F]">{WEBSISTA_SITE.email}</span>{' '}
-              solely to review your request, prepare a quotation, and communicate with you via
-              phone, WhatsApp, or email. We do not sell customer data or subscribe you to
-              promotional lists without separate consent.
+              Your details are sent directly to{' '}
+              <span className="text-[var(--ws-ink-strong)]">{WEBSISTA_SITE.email}</span> solely to
+              review your request, prepare a quotation, and communicate with you via phone,
+              WhatsApp, or email. We do not sell customer data or subscribe you to promotional lists
+              without separate consent.
             </p>
           </section>
 
           <section>
-            <h2 className="ws-display text-xl font-semibold text-[#1D1D1F]">
+            <h2 className="ws-display text-xl font-semibold text-[var(--ws-ink-strong)]">
               3. Security Practices
             </h2>
             <p className="mt-2">
@@ -80,16 +84,22 @@ export default function WebSastaPrivacyPage() {
           </section>
 
           <section>
-            <h2 className="ws-display text-xl font-semibold text-[#1D1D1F]">
+            <h2 className="ws-display text-xl font-semibold text-[var(--ws-ink-strong)]">
               4. Contact &amp; Data Requests
             </h2>
             <p className="mt-2">
               For questions or data deletion requests, email{' '}
-              <a href={WEBSISTA_SITE.emailHref} className="text-[#0071E3] underline">
+              <a
+                href={WEBSISTA_SITE.emailHref}
+                className="text-[var(--ws-ink-strong)] underline"
+              >
                 {WEBSISTA_SITE.email}
               </a>{' '}
               or call/WhatsApp{' '}
-              <a href={WEBSISTA_SITE.phoneHref} className="text-[#0071E3] underline">
+              <a
+                href={WEBSISTA_SITE.phoneHref}
+                className="text-[var(--ws-ink-strong)] underline"
+              >
                 {WEBSISTA_SITE.phoneDisplay}
               </a>
               .

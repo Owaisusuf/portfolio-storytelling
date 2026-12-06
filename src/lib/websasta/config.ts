@@ -6,6 +6,7 @@ export interface PortfolioProject {
   description: string;
   liveUrl: string;
   coverImage: string;
+  liveScreenshot: string;
   width: number;
   height: number;
   alt: string;
@@ -19,7 +20,16 @@ export interface ServiceItem {
   number: string;
   title: string;
   summary: string;
+  serviceOption: ServiceOption;
   note?: string;
+}
+
+export interface CapabilityTile {
+  id: string;
+  title: string;
+  category: string;
+  href?: string;
+  serviceOption?: ServiceOption;
 }
 
 export interface PricingPackage {
@@ -116,15 +126,16 @@ export const PORTFOLIO_PROJECTS: PortfolioProject[] = [
     number: '01',
     name: 'FM Cab Service',
     industry: 'Taxi & Travel',
-    description: 'A digital presence for a taxi and travel service business.',
+    description: 'A digital presence for a Kashmir taxi and travel service business.',
     liveUrl: 'https://fmcabservice.in',
     coverImage: '/websasta/projects/fmcabservice/cover.webp',
+    liveScreenshot: '/websasta/projects/fmcabservice/live.webp',
     width: 1024,
     height: 1024,
     alt: 'FM Cab Service promotional artwork showing a mobile website mockup and white taxi cab',
     artworkType: 'project artwork',
     accentColor: '#EAB308',
-    themeSurface: '#F5F5F7',
+    themeSurface: '#0e0f11',
     displayOrder: 1,
   },
   {
@@ -132,15 +143,16 @@ export const PORTFOLIO_PROJECTS: PortfolioProject[] = [
     number: '02',
     name: 'MAP Advertisers',
     industry: 'Printing & Branding',
-    description: 'A business website for printing, advertising and branding services.',
+    description: 'A business website for printing, signage, advertising and branding services.',
     liveUrl: 'https://mapadvertisers.in',
     coverImage: '/websasta/projects/mapadvertisers/cover.webp',
+    liveScreenshot: '/websasta/projects/mapadvertisers/live.webp',
     width: 1024,
     height: 1024,
-    alt: 'MAP Advertisers promotional artwork featuring a large-format printer and branding services',
+    alt: 'MAP Advertisers promotional artwork featuring large-format printing and branding services',
     artworkType: 'project artwork',
     accentColor: '#9333EA',
-    themeSurface: '#F5F5F7',
+    themeSurface: '#0e0f11',
     displayOrder: 2,
   },
   {
@@ -148,15 +160,16 @@ export const PORTFOLIO_PROJECTS: PortfolioProject[] = [
     number: '03',
     name: 'KSS Ventures',
     industry: 'Solar & Energy',
-    description: 'A business website for a solar and energy solutions company.',
+    description: 'A business website and digital presence for a solar and energy solutions company.',
     liveUrl: 'https://kssventures.com',
     coverImage: '/websasta/projects/kssventures/cover.webp',
-    width: 1024,
-    height: 745,
-    alt: 'KSS Ventures solar website design concept showing rooftop solar panels and clean branding',
+    liveScreenshot: '/websasta/projects/kssventures/live.webp',
+    width: 1320,
+    height: 880,
+    alt: 'KSS Ventures solar energy website design concept in a dark architectural browser showcase',
     artworkType: 'design concept',
     accentColor: '#16A34A',
-    themeSurface: '#F5F5F7',
+    themeSurface: '#0e0f11',
     displayOrder: 3,
   },
   {
@@ -164,15 +177,16 @@ export const PORTFOLIO_PROJECTS: PortfolioProject[] = [
     number: '04',
     name: 'The Lost Wonders',
     industry: 'Travel & Tourism',
-    description: 'A digital presence for a travel and tourism business.',
+    description: 'A travel and tourism website showcasing destinations and curated journeys.',
     liveUrl: 'https://thelostwonders.in',
     coverImage: '/websasta/projects/thelostwonders/cover.webp',
-    width: 1024,
-    height: 682,
-    alt: 'The Lost Wonders Kashmir travel website design concept featuring Dal Lake and mountain landscapes',
-    artworkType: 'design concept',
-    accentColor: '#0071E3',
-    themeSurface: '#F5F5F7',
+    liveScreenshot: '/websasta/projects/thelostwonders/live.webp',
+    width: 1440,
+    height: 900,
+    alt: 'The Lost Wonders live website screenshot showcasing Kashmir travel experiences',
+    artworkType: 'live screenshot',
+    accentColor: '#2F45FF',
+    themeSurface: '#0e0f11',
     displayOrder: 4,
   },
 ];
@@ -188,38 +202,108 @@ export const TRUST_INDICATORS: string[] = [
 export const SERVICES: ServiceItem[] = [
   {
     number: '01',
-    title: 'Landing Page Design',
-    summary: 'Focused single-page websites engineered for clarity, speed and conversion.',
+    title: 'Landing Page',
+    summary: 'Focused single-page websites engineered for clarity, speed and direct enquiries.',
+    serviceOption: 'Landing Page',
   },
   {
     number: '02',
-    title: 'Business Website Development',
-    summary: 'Structured multi-page websites that build credibility across desktop and mobile.',
+    title: 'Business Website',
+    summary: 'Modern, responsive multi-page business websites built for credibility on every screen.',
+    serviceOption: 'Business Website',
   },
   {
     number: '03',
-    title: 'Custom & Unlimited Web Builds',
-    summary:
-      'Unlimited pages, e-commerce catalogs, booking systems and tailored web applications.',
-    note: 'Scoped cleanly for your exact business requirements without rigid limits.',
+    title: 'Graphic Design',
+    summary: 'Social media creatives, promotional posters, campaign visuals and marketing graphics.',
+    serviceOption: 'Graphic Design',
   },
   {
     number: '04',
-    title: 'Tech Support & Website Maintenance',
-    summary:
-      'Bug fixes, domain and hosting setup, speed optimisation, SSL, email setup and ongoing updates for any website.',
-    note: 'Available for both new WebSasta builds and existing client websites.',
+    title: 'Website Redesign',
+    summary: 'Modernise outdated websites with refined typography, layout precision and speed.',
+    serviceOption: 'Website Redesign',
   },
   {
     number: '05',
-    title: 'Graphic Design & Brand Kits',
-    summary: 'Social media creatives, promotional posters, pitch graphics and brand assets.',
+    title: 'Custom Systems',
+    summary: 'Unlimited pages, custom workflows and tailored features scoped to business goals.',
+    serviceOption: 'Custom / Unlimited Website',
   },
   {
     number: '06',
-    title: 'Website Redesign',
-    summary: 'Modernise outdated websites with refined typography, layout precision and mobile polish.',
-    note: 'Website redesign pricing is based on project requirements.',
+    title: 'E-Commerce',
+    summary: 'Online product catalogs and commerce experiences tailored to your requirements.',
+    serviceOption: 'Custom / Unlimited Website',
+  },
+  {
+    number: '07',
+    title: 'Tech Support',
+    summary: 'Bug fixes, domain and DNS setup, hosting help, SSL, email setup and ongoing updates.',
+    serviceOption: 'Tech Support & Maintenance',
+  },
+];
+
+export const CAPABILITY_TILES: CapabilityTile[] = [
+  {
+    id: 'tile-fmcab',
+    title: 'FM Cab Service',
+    category: 'Live Client',
+    href: 'https://fmcabservice.in',
+  },
+  {
+    id: 'tile-map',
+    title: 'MAP Advertisers',
+    category: 'Live Client',
+    href: 'https://mapadvertisers.in',
+  },
+  {
+    id: 'tile-kss',
+    title: 'KSS Ventures',
+    category: 'Live Client',
+    href: 'https://kssventures.com',
+  },
+  {
+    id: 'tile-lostwonders',
+    title: 'The Lost Wonders',
+    category: 'Live Client',
+    href: 'https://thelostwonders.in',
+  },
+  {
+    id: 'tile-travel',
+    title: 'Travel & Hospitality',
+    category: 'Industry',
+    serviceOption: 'Business Website',
+  },
+  {
+    id: 'tile-retail',
+    title: 'Retail & Stores',
+    category: 'E-Commerce',
+    serviceOption: 'Custom / Unlimited Website',
+  },
+  {
+    id: 'tile-food',
+    title: 'Cafes & Restaurants',
+    category: 'Landing Page',
+    serviceOption: 'Landing Page',
+  },
+  {
+    id: 'tile-insta',
+    title: 'Instagram Brands',
+    category: 'Design Kit',
+    serviceOption: 'Graphic Design',
+  },
+  {
+    id: 'tile-local',
+    title: 'Local Services',
+    category: 'Kashmir & India',
+    serviceOption: 'Business Website',
+  },
+  {
+    id: 'tile-support',
+    title: 'DNS & Tech Fix',
+    category: 'Maintenance',
+    serviceOption: 'Tech Support & Maintenance',
   },
 ];
 

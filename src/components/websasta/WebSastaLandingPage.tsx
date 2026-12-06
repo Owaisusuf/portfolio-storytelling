@@ -1,17 +1,14 @@
+import { CapabilitiesGrid } from '@/components/websasta/CapabilitiesGrid';
 import { FAQSection } from '@/components/websasta/FAQSection';
-import { FinalCTA } from '@/components/websasta/FinalCTA';
-import { GuarrentBentoSection } from '@/components/websasta/GuarrentBentoSection';
 import { HeroSection } from '@/components/websasta/HeroSection';
 import { LeadForm } from '@/components/websasta/LeadForm';
 import { PortfolioSection } from '@/components/websasta/PortfolioSection';
 import { PricingSection } from '@/components/websasta/PricingSection';
 import { ProcessTimeline } from '@/components/websasta/ProcessTimeline';
 import { ServicesSection } from '@/components/websasta/ServicesSection';
-import { TrustStrip } from '@/components/websasta/TrustStrip';
 import { WebSastaFooter } from '@/components/websasta/WebSastaFooter';
 import { WebSastaNavbar } from '@/components/websasta/WebSastaNavbar';
 import { WhatsAppButton } from '@/components/websasta/WhatsAppButton';
-import { WhyWebSasta } from '@/components/websasta/WhyWebSasta';
 import { WEBSISTA_SITE } from '@/lib/websasta/config';
 
 function buildStructuredData(pageUrl: string) {
@@ -93,7 +90,7 @@ export function WebSastaLandingPage({
       />
       <a
         href="#main-content"
-        className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-50 focus:rounded-full focus:bg-[#0071E3] focus:px-4 focus:py-2 focus:text-sm focus:font-semibold focus:text-white"
+        className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-50 focus:rounded-full focus:bg-white focus:px-4 focus:py-2 focus:text-sm focus:font-semibold focus:text-[#111]"
       >
         Skip to content
       </a>
@@ -102,16 +99,13 @@ export function WebSastaLandingPage({
 
       <main id="main-content">
         <HeroSection />
-        <TrustStrip />
-        <GuarrentBentoSection />
         <PortfolioSection />
         <ServicesSection />
         <PricingSection />
-        <WhyWebSasta />
         <ProcessTimeline />
-        <LeadForm />
+        <CapabilitiesGrid />
         <FAQSection />
-        <FinalCTA />
+        <LeadForm />
       </main>
 
       <WebSastaFooter />

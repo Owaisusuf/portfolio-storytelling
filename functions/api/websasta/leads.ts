@@ -228,6 +228,8 @@ async function sendNotificationEmail(lead: EnquiryRecord, env: CfPagesEnv): Prom
         headers: {
           'Content-Type': 'application/json',
           Accept: 'application/json',
+          Origin: 'https://owaisism.in',
+          Referer: 'https://owaisism.in/',
         },
         body: JSON.stringify({
           _subject: subject,
@@ -247,15 +249,21 @@ async function sendNotificationEmail(lead: EnquiryRecord, env: CfPagesEnv): Prom
       }
     );
 
-    if (response.ok) {
+    const fsData = (await response.json().catch(() => null)) as {
+      success?: boolean | string;
+      message?: string;
+    } | null;
+
+    if (response.ok && (fsData?.success === true || fsData?.success === 'true')) {
       return { status: 'sent', provider: 'formsubmit' };
     }
 
-    const bodyText = await response.text().catch(() => '');
     return {
       status: 'failed',
       provider: 'formsubmit',
-      errorMessage: `FormSubmit HTTP ${response.status}: ${bodyText.slice(0, 120)}`,
+      errorMessage:
+        fsData?.message ||
+        `FormSubmit HTTP ${response.status}`,
     };
   } catch (err) {
     return {
@@ -342,10 +350,12 @@ export async function onRequestPost(context: CfPagesContext): Promise<Response> 
 
     const emailResult = await sendNotificationEmail(enquiry, env);
     if (emailResult.status !== 'sent') {
+      const needsActivation = emailResult.errorMessage?.toLowerCase().includes('activation');
       return jsonResponse(
         {
-          error:
-            'Could not deliver your email enquiry automatically right now. Please tap "Continue on WhatsApp" below so we can assist immediately.',
+          error: needsActivation
+            ? 'Email form awaits one-time inbox activation on websasta10@gmail.com (click "Activate Form" in the FormSubmit email), or tap "Continue on WhatsApp" below.'
+            : 'Could not deliver your email enquiry automatically right now. Please tap "Continue on WhatsApp" below so we can assist immediately.',
           emailStatus: emailResult.status,
         },
         502
