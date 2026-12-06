@@ -1,5 +1,6 @@
 import crypto from 'node:crypto';
 import { describe, expect, it } from 'vitest';
+import { buildEnquiryWhatsAppUrl, formatEnquiryWhatsAppMessage } from '@/lib/websasta/config';
 import { checkRateLimit } from '@/lib/websasta/rate-limit';
 import {
   isValidPhoneNumber,
@@ -67,5 +68,29 @@ describe('WebSasta validation and phone normalization', () => {
     const blocked = checkRateLimit(key, 2, 60_000);
     expect(blocked.allowed).toBe(false);
     expect(blocked.remaining).toBe(0);
+  });
+
+  it('builds prefilled WhatsApp enquiry messages and URLs cleanly', () => {
+    const msg = formatEnquiryWhatsAppMessage({
+      referenceCode: 'WS-261206-AB12',
+      fullName: 'Tariq Ahmad',
+      businessName: 'Chinar Travels',
+      phone: '+91 9876543210',
+      service: 'Landing Page',
+      budget: '₹1,000–₹3,000',
+      requirements: 'Need fast launch',
+    });
+    expect(msg).toContain('WS-261206-AB12');
+    expect(msg).toContain('Name: Tariq Ahmad');
+    expect(msg).toContain('Service: Landing Page');
+
+    const url = buildEnquiryWhatsAppUrl({
+      fullName: 'Tariq Ahmad',
+      businessName: 'Chinar Travels',
+      phone: '+91 9876543210',
+      service: 'Landing Page',
+    });
+    expect(url.startsWith('https://wa.me/919149691391?text=')).toBe(true);
+    expect(decodeURIComponent(url)).toContain('Chinar Travels');
   });
 });

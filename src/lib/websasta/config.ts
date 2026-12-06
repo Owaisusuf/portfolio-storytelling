@@ -120,6 +120,48 @@ export function buildServiceWhatsAppUrl(service: string): string {
   );
 }
 
+export interface WhatsAppEnquiryDetails {
+  referenceCode?: string;
+  fullName: string;
+  businessName: string;
+  phone: string;
+  service: string;
+  budget?: string;
+  email?: string;
+  websiteOrInstagram?: string;
+  requirements?: string;
+}
+
+export function formatEnquiryWhatsAppMessage(details: WhatsAppEnquiryDetails): string {
+  const lines = [
+    `Hi WebSasta! New Enquiry${details.referenceCode ? ` (${details.referenceCode})` : ''}`,
+    '',
+    `Name: ${details.fullName.trim()}`,
+    `Business: ${details.businessName.trim()}`,
+    `Phone / WhatsApp: ${details.phone.trim()}`,
+    `Service: ${details.service.trim()}`,
+  ];
+
+  if (details.budget?.trim()) {
+    lines.push(`Budget: ${details.budget.trim()}`);
+  }
+  if (details.websiteOrInstagram?.trim()) {
+    lines.push(`Website / Instagram: ${details.websiteOrInstagram.trim()}`);
+  }
+  if (details.email?.trim()) {
+    lines.push(`Email: ${details.email.trim()}`);
+  }
+  if (details.requirements?.trim()) {
+    lines.push(`Details: ${details.requirements.trim()}`);
+  }
+
+  return lines.join('\n');
+}
+
+export function buildEnquiryWhatsAppUrl(details: WhatsAppEnquiryDetails): string {
+  return buildWhatsAppUrl(formatEnquiryWhatsAppMessage(details));
+}
+
 export const PORTFOLIO_PROJECTS: PortfolioProject[] = [
   {
     id: 'fm-cab-service',

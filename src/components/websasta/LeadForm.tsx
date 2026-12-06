@@ -13,6 +13,7 @@ import {
 import { trackWebSastaEvent } from '@/lib/websasta/analytics';
 import {
   BUDGET_OPTIONS,
+  buildEnquiryWhatsAppUrl,
   buildServiceWhatsAppUrl,
   SERVICE_OPTIONS,
   WEBSISTA_SITE,
@@ -61,6 +62,7 @@ export function LeadForm() {
   const [submitted, setSubmitted] = useState<{
     referenceCode: string;
     service: string;
+    whatsappUrl: string;
   } | null>(null);
   const startedRef = useRef(false);
 
@@ -122,7 +124,7 @@ export function LeadForm() {
     return errors;
   }
 
-  async function handleSubmit(event: React.FormEvent<HTMLFormElement>) {
+  function handleSubmit(event: React.FormEvent<HTMLFormElement>) {
     event.preventDefault();
     if (submitting) return;
 
@@ -133,39 +135,58 @@ export function LeadForm() {
       return;
     }
 
+    if (form.companyWebsiteFax.trim().length > 0) {
+      return;
+    }
+
     setFieldErrors({});
     setSubmitting(true);
 
-    try {
-      const payload = await submitWebSastaLead({
+    const now = new Date();
+    const yymmdd = `${String(now.getFullYear()).slice(-2)}${String(now.getMonth() + 1).padStart(2, '0')}${String(now.getDate()).padStart(2, '0')}`;
+    const randHex = Math.floor(Math.random() * 0xffff)
+      .toString(16)
+      .padStart(4, '0')
+      .toUpperCase();
+    const referenceCode = `WS-${yymmdd}-${randHex}`;
+
+    const whatsappUrl = buildEnquiryWhatsAppUrl({
+      referenceCode,
+      fullName: form.fullName,
+      businessName: form.businessName,
+      phone: form.phone,
+      service: form.service,
+      budget: form.budget,
+      email: form.email,
+      websiteOrInstagram: form.websiteOrInstagram,
+      requirements: form.requirements,
+    });
+
+    // Open WhatsApp synchronously on click so browsers never block it as a delayed popup
+    window.open(whatsappUrl, '_blank', 'noopener,noreferrer');
+
+    // Best-effort silent email notification on hosted Pages environment (never blocks WhatsApp flow)
+    const isLocalHost =
+      window.location.hostname === 'localhost' || window.location.hostname === '127.0.0.1';
+    if (!isLocalHost) {
+      void submitWebSastaLead({
         ...form,
         ...utmRef.current,
       });
-
-      if (!payload.ok || !payload.referenceCode) {
-        if (payload.fieldErrors) {
-          setFieldErrors(payload.fieldErrors);
-        }
-        setFormError(
-          payload.error ||
-            'Could not submit your enquiry. Please continue on WhatsApp so we can reply right away.'
-        );
-        return;
-      }
-
-      trackWebSastaEvent('enquiry_submitted', {
-        service: payload.service || form.service,
-        source: utmRef.current.leadSource,
-      });
-
-      setSubmitted({
-        referenceCode: payload.referenceCode,
-        service: payload.service || form.service,
-      });
-      setForm(INITIAL_FORM);
-    } finally {
-      setSubmitting(false);
     }
+
+    trackWebSastaEvent('enquiry_submitted', {
+      service: form.service,
+      source: utmRef.current.leadSource,
+    });
+
+    setSubmitted({
+      referenceCode,
+      service: form.service,
+      whatsappUrl,
+    });
+    setForm(INITIAL_FORM);
+    setSubmitting(false);
   }
 
   const inputClassName =
@@ -190,8 +211,8 @@ export function LeadForm() {
             Start your project.
           </h2>
           <p className="mt-4 max-w-md text-sm leading-relaxed text-[var(--ws-muted)] sm:text-base">
-            Share your requirements or website support issue. Submits reliably over HTTPS from any
-            phone or computer without needing an external mail app.
+            Fill in your details below — opens directly in WhatsApp with your project summary
+            prefilled so we can reply fast on any device.
           </p>
 
           <div className="mt-8 border-t border-[var(--ws-border)]">
@@ -255,7 +276,7 @@ export function LeadForm() {
                   <CheckCircle2 className="h-6 w-6" aria-hidden="true" />
                 </div>
                 <h3 className="ws-display mt-5 text-2xl font-semibold text-[var(--ws-ink-strong)] sm:text-3xl">
-                  Thanks for reaching out. Your enquiry has been received.
+                  Ready &mdash; opening WhatsApp with your details.
                 </h3>
                 <p className="mt-3 text-sm text-[var(--ws-muted)] sm:text-base">
                   Reference ID:{' '}
@@ -267,9 +288,9 @@ export function LeadForm() {
                     {submitted.service}
                   </span>
                 </p>
-                <div className="mt-8 flex flex-wrap items-center gap-3">
+                <div className="mt-7 flex flex-wrap items-center gap-3">
                   <a
-                    href={buildServiceWhatsAppUrl(submitted.service)}
+                    href={submitted.whatsappUrl}
                     target="_blank"
                     rel="noopener noreferrer"
                     onClick={() =>
@@ -277,8 +298,8 @@ export function LeadForm() {
                     }
                     className="ws-focus inline-flex items-center gap-2 rounded-full bg-[var(--ws-pill-bg)] px-6 py-3 text-sm font-semibold text-[var(--ws-pill-ink)] hover:opacity-90"
                   >
-                    <MessageCircle className="h-4 w-4" aria-hidden="true" />
-                    Continue on WhatsApp
+                    <MessageCircle className="h-4 w-4 text-[#25D366]" aria-hidden="true" />
+                    Open WhatsApp Chat
                   </a>
                   <button
                     type="button"
@@ -579,7 +600,8 @@ export function LeadForm() {
                   disabled={submitting}
                   className="ws-focus flex w-full cursor-pointer items-center justify-center gap-2 rounded-full bg-[var(--ws-pill-bg)] px-7 py-4 text-sm font-semibold text-[var(--ws-pill-ink)] transition-all duration-200 hover:opacity-90 active:scale-[0.98] disabled:cursor-not-allowed disabled:opacity-60 sm:text-base"
                 >
-                  {submitting ? 'Sending Enquiry...' : 'Submit Enquiry'}
+                  <MessageCircle className="h-4 w-4 text-[#25D366]" aria-hidden="true" />
+                  {submitting ? 'Opening WhatsApp...' : 'Send Enquiry on WhatsApp'}
                   {!submitting && <ArrowUpRight className="h-4 w-4" aria-hidden="true" />}
                 </button>
               </form>
