@@ -1,6 +1,14 @@
 import crypto from 'node:crypto';
+import fs from 'node:fs';
+import path from 'node:path';
 import { describe, expect, it } from 'vitest';
-import { buildEnquiryWhatsAppUrl, formatEnquiryWhatsAppMessage } from '@/lib/websasta/config';
+import {
+  buildEnquiryWhatsAppUrl,
+  buildGmailComposeUrl,
+  buildMailtoHref,
+  formatEnquiryWhatsAppMessage,
+  PORTFOLIO_PROJECTS,
+} from '@/lib/websasta/config';
 import { checkRateLimit } from '@/lib/websasta/rate-limit';
 import {
   isValidPhoneNumber,
@@ -92,5 +100,26 @@ describe('WebSasta validation and phone normalization', () => {
     });
     expect(url.startsWith('https://wa.me/919149691391?text=')).toBe(true);
     expect(decodeURIComponent(url)).toContain('Chinar Travels');
+  });
+
+  it('includes Wonderway Tour and Travels as the first project and ensures all portfolio assets exist', () => {
+    expect(PORTFOLIO_PROJECTS[0]?.id).toBe('wonderway-travels');
+    expect(PORTFOLIO_PROJECTS[0]?.number).toBe('01');
+    expect(PORTFOLIO_PROJECTS[0]?.liveUrl).toBe('https://wonderwaytravels.in');
+
+    const gmailUrl = buildGmailComposeUrl('Test Subject', 'Hello WebSasta');
+    expect(gmailUrl).toContain('to=websasta10%40gmail.com');
+    expect(gmailUrl).toContain('su=Test+Subject');
+
+    const mailtoHref = buildMailtoHref('Test Subject', 'Hello WebSasta');
+    expect(mailtoHref.startsWith('mailto:websasta10@gmail.com?')).toBe(true);
+
+    const publicDir = path.resolve(process.cwd(), 'public');
+    for (const project of PORTFOLIO_PROJECTS) {
+      for (const assetPath of [project.coverImage, project.liveScreenshot]) {
+        const fullPath = path.join(publicDir, assetPath.replace(/^\/+/, ''));
+        expect(fs.existsSync(fullPath), `Missing public asset: ${assetPath}`).toBe(true);
+      }
+    }
   });
 });

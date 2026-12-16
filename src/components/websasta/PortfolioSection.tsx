@@ -223,7 +223,7 @@ export function PortfolioSection() {
             <div
               role="tablist"
               aria-label="Select featured client project"
-              className="grid grid-cols-2 gap-3.5 sm:grid-cols-4 lg:gap-4"
+              className="grid grid-cols-2 gap-3.5 sm:grid-cols-3 lg:grid-cols-5 lg:gap-4"
             >
               {PORTFOLIO_PROJECTS.map((project, idx) => {
                 const selected = idx === activeIndex;
@@ -298,12 +298,12 @@ export function PortfolioSection() {
         </div>
       </div>
 
-      {/* Concise Editorial 4-Project Archive Ledger (Live URLs + Honest Evidence Labels) */}
+      {/* Concise Editorial 5-Project Archive Ledger (Live URLs + Honest Evidence Labels) */}
       <div
         id="portfolio-index"
         className="mx-auto max-w-[1320px] border-b border-[var(--ws-border)] px-4 py-10 sm:px-6 sm:py-12 lg:px-8"
       >
-        <div className="grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-4">
+        <div className="grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-5">
           {PORTFOLIO_PROJECTS.map((project, idx) => (
             <article
               key={project.id}

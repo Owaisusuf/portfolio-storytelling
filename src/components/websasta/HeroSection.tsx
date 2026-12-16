@@ -7,10 +7,11 @@ import { PORTFOLIO_PROJECTS, TRUST_INDICATORS } from '@/lib/websasta/config';
 import { ScrollReveal } from './ScrollReveal';
 
 const SLIDES = [
-  PORTFOLIO_PROJECTS[2], // KSS Ventures (clean architectural dark studio mockup)
-  PORTFOLIO_PROJECTS[3], // The Lost Wonders (live Kashmir travel screenshot)
-  PORTFOLIO_PROJECTS[1], // MAP Advertisers (live dark printing & branding site)
-  PORTFOLIO_PROJECTS[0], // FM Cab Service (live Kashmir cab & travel site)
+  PORTFOLIO_PROJECTS[0], // Wonderway Tour and Travels (latest live Kashmir travel site)
+  PORTFOLIO_PROJECTS[3], // KSS Ventures (clean architectural dark studio mockup)
+  PORTFOLIO_PROJECTS[4], // The Lost Wonders (live Kashmir travel screenshot)
+  PORTFOLIO_PROJECTS[2], // MAP Advertisers (live dark printing & branding site)
+  PORTFOLIO_PROJECTS[1], // FM Cab Service (live Kashmir cab & travel site)
 ];
 
 export function HeroSection() {

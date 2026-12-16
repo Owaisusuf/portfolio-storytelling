@@ -103,6 +103,7 @@ export const publicLeadSchema = z.object({
   utmCampaign: z.string().trim().max(120).optional().default(''),
   utmContent: z.string().trim().max(120).optional().default(''),
   companyWebsiteFax: z.string().max(100).optional().default(''),
+  referenceCode: z.string().trim().max(32).optional().default(''),
 });
 
 export type PublicLeadInput = z.infer<typeof publicLeadSchema>;

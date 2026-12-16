@@ -14,7 +14,10 @@ import { trackWebSastaEvent } from '@/lib/websasta/analytics';
 import {
   BUDGET_OPTIONS,
   buildEnquiryWhatsAppUrl,
+  buildGmailComposeUrl,
+  buildMailtoHref,
   buildServiceWhatsAppUrl,
+  formatEnquiryWhatsAppMessage,
   SERVICE_OPTIONS,
   WEBSISTA_SITE,
   type ServiceOption,
@@ -64,6 +67,11 @@ export function LeadForm() {
     referenceCode: string;
     service: string;
     whatsappUrl: string;
+    gmailUrl: string;
+    mailtoUrl: string;
+    mode: 'whatsapp' | 'email';
+    emailStatus: 'sending' | 'sent' | 'failed';
+    emailError?: string;
   } | null>(null);
   const startedRef = useRef(false);
 
@@ -125,6 +133,35 @@ export function LeadForm() {
     return errors;
   }
 
+  function generateReferenceCode(): string {
+    const now = new Date();
+    const yymmdd = `${String(now.getFullYear()).slice(-2)}${String(now.getMonth() + 1).padStart(2, '0')}${String(now.getDate()).padStart(2, '0')}`;
+    const randHex = Math.floor(Math.random() * 0xffff)
+      .toString(16)
+      .padStart(4, '0')
+      .toUpperCase();
+    return `WS-${yymmdd}-${randHex}`;
+  }
+
+  function buildEmailFallbackLinks(referenceCode: string) {
+    const subject = `[WebSasta ${referenceCode}] ${form.service} — ${form.businessName.trim()}`;
+    const body = formatEnquiryWhatsAppMessage({
+      referenceCode,
+      fullName: form.fullName,
+      businessName: form.businessName,
+      phone: form.phone,
+      service: form.service,
+      budget: form.budget,
+      email: form.email,
+      websiteOrInstagram: form.websiteOrInstagram,
+      requirements: form.requirements,
+    });
+    return {
+      gmailUrl: buildGmailComposeUrl(subject, body),
+      mailtoUrl: buildMailtoHref(subject, body),
+    };
+  }
+
   function handleSubmit(event: React.FormEvent<HTMLFormElement>) {
     event.preventDefault();
     if (submitting) return;
@@ -143,51 +180,127 @@ export function LeadForm() {
     setFieldErrors({});
     setSubmitting(true);
 
-    const now = new Date();
-    const yymmdd = `${String(now.getFullYear()).slice(-2)}${String(now.getMonth() + 1).padStart(2, '0')}${String(now.getDate()).padStart(2, '0')}`;
-    const randHex = Math.floor(Math.random() * 0xffff)
-      .toString(16)
-      .padStart(4, '0')
-      .toUpperCase();
-    const referenceCode = `WS-${yymmdd}-${randHex}`;
+    const referenceCode = generateReferenceCode();
+    const snapshot = { ...form };
+    const { gmailUrl, mailtoUrl } = buildEmailFallbackLinks(referenceCode);
 
     const whatsappUrl = buildEnquiryWhatsAppUrl({
       referenceCode,
-      fullName: form.fullName,
-      businessName: form.businessName,
-      phone: form.phone,
-      service: form.service,
-      budget: form.budget,
-      email: form.email,
-      websiteOrInstagram: form.websiteOrInstagram,
-      requirements: form.requirements,
+      fullName: snapshot.fullName,
+      businessName: snapshot.businessName,
+      phone: snapshot.phone,
+      service: snapshot.service,
+      budget: snapshot.budget,
+      email: snapshot.email,
+      websiteOrInstagram: snapshot.websiteOrInstagram,
+      requirements: snapshot.requirements,
     });
 
     // Open WhatsApp synchronously on click so browsers never block it as a delayed popup
     window.open(whatsappUrl, '_blank', 'noopener,noreferrer');
 
-    // Best-effort silent email notification on hosted Pages environment (never blocks WhatsApp flow)
-    const isLocalHost =
-      window.location.hostname === 'localhost' || window.location.hostname === '127.0.0.1';
-    if (!isLocalHost) {
-      void submitWebSastaLead({
-        ...form,
-        ...utmRef.current,
-      });
-    }
-
     trackWebSastaEvent('enquiry_submitted', {
-      service: form.service,
+      service: snapshot.service,
       source: utmRef.current.leadSource,
     });
 
     setSubmitted({
       referenceCode,
-      service: form.service,
+      service: snapshot.service,
       whatsappUrl,
+      gmailUrl,
+      mailtoUrl,
+      mode: 'whatsapp',
+      emailStatus: 'sending',
     });
     setForm(INITIAL_FORM);
     setSubmitting(false);
+
+    void submitWebSastaLead({
+      ...snapshot,
+      referenceCode,
+      ...utmRef.current,
+    }).then((result) => {
+      setSubmitted((prev) =>
+        prev && prev.referenceCode === referenceCode
+          ? {
+              ...prev,
+              emailStatus: result.ok ? 'sent' : 'failed',
+              emailError: result.ok ? undefined : result.error,
+            }
+          : prev
+      );
+    });
+  }
+
+  async function handleEmailOnlySubmit() {
+    if (submitting) return;
+
+    setFormError('');
+    const clientErrors = validateClient();
+    if (Object.keys(clientErrors).length > 0) {
+      setFieldErrors(clientErrors);
+      return;
+    }
+
+    if (form.companyWebsiteFax.trim().length > 0) {
+      return;
+    }
+
+    setFieldErrors({});
+    setSubmitting(true);
+
+    const referenceCode = generateReferenceCode();
+    const snapshot = { ...form };
+    const { gmailUrl, mailtoUrl } = buildEmailFallbackLinks(referenceCode);
+    const whatsappUrl = buildEnquiryWhatsAppUrl({
+      referenceCode,
+      fullName: snapshot.fullName,
+      businessName: snapshot.businessName,
+      phone: snapshot.phone,
+      service: snapshot.service,
+      budget: snapshot.budget,
+      email: snapshot.email,
+      websiteOrInstagram: snapshot.websiteOrInstagram,
+      requirements: snapshot.requirements,
+    });
+
+    try {
+      const result = await submitWebSastaLead({
+        ...snapshot,
+        referenceCode,
+        ...utmRef.current,
+      });
+
+      if (!result.ok) {
+        if (result.fieldErrors) {
+          setFieldErrors(result.fieldErrors);
+        }
+        setFormError(
+          result.error ||
+            'Could not send email automatically right now. Use Gmail, Mail App, or WhatsApp below.'
+        );
+        return;
+      }
+
+      trackWebSastaEvent('enquiry_submitted', {
+        service: snapshot.service,
+        source: utmRef.current.leadSource,
+      });
+
+      setSubmitted({
+        referenceCode: result.referenceCode || referenceCode,
+        service: snapshot.service,
+        whatsappUrl,
+        gmailUrl,
+        mailtoUrl,
+        mode: 'email',
+        emailStatus: 'sent',
+      });
+      setForm(INITIAL_FORM);
+    } finally {
+      setSubmitting(false);
+    }
   }
 
   const inputClassName =
@@ -277,7 +390,9 @@ export function LeadForm() {
                   <CheckCircle2 className="h-6 w-6" aria-hidden="true" />
                 </div>
                 <h3 className="ws-display mt-5 text-2xl font-semibold text-[var(--ws-ink-strong)] sm:text-3xl">
-                  Ready &mdash; opening WhatsApp with your details.
+                  {submitted.mode === 'email'
+                    ? `Enquiry emailed to ${WEBSISTA_SITE.email}.`
+                    : 'Ready — opening WhatsApp with your details.'}
                 </h3>
                 <p className="mt-3 text-sm text-[var(--ws-muted)] sm:text-base">
                   Reference ID:{' '}
@@ -288,6 +403,33 @@ export function LeadForm() {
                   <span className="font-semibold text-[var(--ws-ink-strong)]">
                     {submitted.service}
                   </span>
+                </p>
+                <p className="mt-2 text-xs text-[var(--ws-subtle)]">
+                  {submitted.emailStatus === 'sending' &&
+                    `Sending an email copy to ${WEBSISTA_SITE.email}...`}
+                  {submitted.emailStatus === 'sent' &&
+                    `Email notification delivered to ${WEBSISTA_SITE.email}.`}
+                  {submitted.emailStatus === 'failed' && (
+                    <>
+                      {submitted.emailError || 'Automatic email copy could not be sent.'}{' '}
+                      <a
+                        href={submitted.gmailUrl}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="text-[var(--ws-ink-strong)] underline"
+                      >
+                        Send via Gmail
+                      </a>{' '}
+                      or{' '}
+                      <a
+                        href={submitted.mailtoUrl}
+                        className="text-[var(--ws-ink-strong)] underline"
+                      >
+                        Mail App
+                      </a>
+                      .
+                    </>
+                  )}
                 </p>
                 <div className="mt-7 flex flex-wrap items-center gap-3">
                   <a
@@ -334,7 +476,28 @@ export function LeadForm() {
                     className="rounded-xl border border-red-400/35 bg-red-500/10 px-4 py-3 text-sm text-red-200"
                   >
                     <p>{formError}</p>
-                    <div className="mt-2.5">
+                    <div className="mt-2.5 flex flex-wrap gap-2">
+                      <a
+                        href={buildGmailComposeUrl(
+                          `WebSasta Enquiry: ${form.service}`,
+                          formatEnquiryWhatsAppMessage({
+                            fullName: form.fullName || 'Client',
+                            businessName: form.businessName || 'Business',
+                            phone: form.phone || '-',
+                            service: form.service,
+                            budget: form.budget,
+                            email: form.email,
+                            websiteOrInstagram: form.websiteOrInstagram,
+                            requirements: form.requirements,
+                          })
+                        )}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="inline-flex items-center gap-1.5 rounded-full bg-[#D0FF00] px-4 py-1.5 text-xs font-semibold text-[#080F1D]"
+                      >
+                        <Mail className="h-3.5 w-3.5" aria-hidden="true" />
+                        Send via Gmail
+                      </a>
                       <a
                         href={buildServiceWhatsAppUrl(form.service)}
                         target="_blank"
@@ -596,19 +759,31 @@ export function LeadForm() {
                   .
                 </p>
 
-                <button
-                  type="submit"
-                  disabled={submitting}
-                  className="ws-focus flex w-full cursor-pointer items-center justify-center gap-2 rounded-full bg-[var(--ws-pill-bg)] px-7 py-4 text-sm font-semibold text-[var(--ws-pill-ink)] transition-all duration-200 hover:opacity-90 active:scale-[0.98] disabled:cursor-not-allowed disabled:opacity-60 sm:text-base"
-                >
-                  <span className="inline-flex h-6 w-6 items-center justify-center rounded-full bg-[#080F1D] text-[#D0FF00]">
-                    <MessageCircle className="h-3.5 w-3.5" aria-hidden="true" />
-                  </span>
-                  <span>
-                    {submitting ? 'Opening WhatsApp...' : 'Send Enquiry on WhatsApp'}
-                  </span>
-                  {!submitting && <ArrowUpRight className="h-4 w-4" aria-hidden="true" />}
-                </button>
+                <div className="flex flex-col gap-3 sm:flex-row">
+                  <button
+                    type="submit"
+                    disabled={submitting}
+                    className="ws-focus flex flex-1 cursor-pointer items-center justify-center gap-2 rounded-full bg-[var(--ws-pill-bg)] px-7 py-4 text-sm font-semibold text-[var(--ws-pill-ink)] transition-all duration-200 hover:opacity-90 active:scale-[0.98] disabled:cursor-not-allowed disabled:opacity-60 sm:text-base"
+                  >
+                    <span className="inline-flex h-6 w-6 items-center justify-center rounded-full bg-[#080F1D] text-[#D0FF00]">
+                      <MessageCircle className="h-3.5 w-3.5" aria-hidden="true" />
+                    </span>
+                    <span>
+                      {submitting ? 'Submitting...' : 'Send via WhatsApp'}
+                    </span>
+                    {!submitting && <ArrowUpRight className="h-4 w-4" aria-hidden="true" />}
+                  </button>
+
+                  <button
+                    type="button"
+                    disabled={submitting}
+                    onClick={handleEmailOnlySubmit}
+                    className="ws-focus flex cursor-pointer items-center justify-center gap-2 rounded-full border border-[var(--ws-border-strong)] px-6 py-4 text-sm font-semibold text-[var(--ws-ink-strong)] transition-colors hover:bg-[var(--ws-surface-hover)] disabled:cursor-not-allowed disabled:opacity-60"
+                  >
+                    <Mail className="h-4 w-4 text-[#D0FF00]" aria-hidden="true" />
+                    <span>Send via Email</span>
+                  </button>
+                </div>
               </form>
             )}
           </div>

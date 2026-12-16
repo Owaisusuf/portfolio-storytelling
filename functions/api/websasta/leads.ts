@@ -208,6 +208,7 @@ async function sendNotificationEmail(lead: EnquiryRecord, env: CfPagesEnv): Prom
           subject,
           from_name: lead.fullName,
           email: lead.email || recipient,
+          replyto: lead.email || undefined,
           message: text,
         }),
       });
@@ -235,6 +236,7 @@ async function sendNotificationEmail(lead: EnquiryRecord, env: CfPagesEnv): Prom
           _subject: subject,
           _template: 'table',
           _captcha: 'false',
+          _replyto: lead.email || undefined,
           reference: lead.referenceCode,
           name: lead.fullName,
           business: lead.businessName,
@@ -328,9 +330,13 @@ export async function onRequestPost(context: CfPagesContext): Promise<Response> 
       );
     }
 
+    const validClientRef = /^WS-\d{6}-[A-F0-9]{4}$/i.test(data.referenceCode)
+      ? data.referenceCode.toUpperCase()
+      : '';
+
     const enquiry: EnquiryRecord = {
       id: globalThis.crypto.randomUUID(),
-      referenceCode: generateReferenceCode(),
+      referenceCode: validClientRef || generateReferenceCode(),
       fullName: data.fullName,
       businessName: data.businessName,
       phone: data.phone,

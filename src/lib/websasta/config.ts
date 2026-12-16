@@ -162,10 +162,47 @@ export function buildEnquiryWhatsAppUrl(details: WhatsAppEnquiryDetails): string
   return buildWhatsAppUrl(formatEnquiryWhatsAppMessage(details));
 }
 
+export function buildMailtoHref(subject?: string, body?: string): string {
+  const params = new URLSearchParams();
+  if (subject?.trim()) params.set('subject', subject.trim());
+  if (body?.trim()) params.set('body', body.trim());
+  const query = params.toString();
+  return query ? `${WEBSISTA_SITE.emailHref}?${query}` : WEBSISTA_SITE.emailHref;
+}
+
+export function buildGmailComposeUrl(subject?: string, body?: string): string {
+  const params = new URLSearchParams({
+    view: 'cm',
+    fs: '1',
+    to: WEBSISTA_SITE.email,
+  });
+  if (subject?.trim()) params.set('su', subject.trim());
+  if (body?.trim()) params.set('body', body.trim());
+  return `https://mail.google.com/mail/?${params.toString()}`;
+}
+
 export const PORTFOLIO_PROJECTS: PortfolioProject[] = [
   {
-    id: 'fm-cab-service',
+    id: 'wonderway-travels',
     number: '01',
+    name: 'Wonderway Tour and Travels',
+    industry: 'Travel & Tourism',
+    description:
+      'A Kashmir travel & tour booking website featuring trip search, curated packages, and direct enquiries.',
+    liveUrl: 'https://wonderwaytravels.in',
+    coverImage: '/websasta/projects/wonderwaytravels/live.webp',
+    liveScreenshot: '/websasta/projects/wonderwaytravels/live.webp',
+    width: 1024,
+    height: 641,
+    alt: 'Wonderway Tour and Travels live website screenshot showcasing Kashmir travel packages',
+    artworkType: 'live screenshot',
+    accentColor: '#D0FF00',
+    themeSurface: '#0e0f11',
+    displayOrder: 1,
+  },
+  {
+    id: 'fm-cab-service',
+    number: '02',
     name: 'FM Cab Service',
     industry: 'Taxi & Travel',
     description: 'A digital presence for a Kashmir taxi and travel service business.',
@@ -178,11 +215,11 @@ export const PORTFOLIO_PROJECTS: PortfolioProject[] = [
     artworkType: 'project artwork',
     accentColor: '#EAB308',
     themeSurface: '#0e0f11',
-    displayOrder: 1,
+    displayOrder: 2,
   },
   {
     id: 'map-advertisers',
-    number: '02',
+    number: '03',
     name: 'MAP Advertisers',
     industry: 'Printing & Branding',
     description: 'A business website for printing, signage, advertising and branding services.',
@@ -195,11 +232,11 @@ export const PORTFOLIO_PROJECTS: PortfolioProject[] = [
     artworkType: 'project artwork',
     accentColor: '#9333EA',
     themeSurface: '#0e0f11',
-    displayOrder: 2,
+    displayOrder: 3,
   },
   {
     id: 'kss-ventures',
-    number: '03',
+    number: '04',
     name: 'KSS Ventures',
     industry: 'Solar & Energy',
     description: 'A business website and digital presence for a solar and energy solutions company.',
@@ -212,11 +249,11 @@ export const PORTFOLIO_PROJECTS: PortfolioProject[] = [
     artworkType: 'design concept',
     accentColor: '#16A34A',
     themeSurface: '#0e0f11',
-    displayOrder: 3,
+    displayOrder: 4,
   },
   {
     id: 'the-lost-wonders',
-    number: '04',
+    number: '05',
     name: 'The Lost Wonders',
     industry: 'Travel & Tourism',
     description: 'A travel and tourism website showcasing destinations and curated journeys.',
@@ -229,7 +266,7 @@ export const PORTFOLIO_PROJECTS: PortfolioProject[] = [
     artworkType: 'live screenshot',
     accentColor: '#2F45FF',
     themeSurface: '#0e0f11',
-    displayOrder: 4,
+    displayOrder: 5,
   },
 ];
 
@@ -288,6 +325,12 @@ export const SERVICES: ServiceItem[] = [
 
 export const CAPABILITY_TILES: CapabilityTile[] = [
   {
+    id: 'tile-wonderway',
+    title: 'Wonderway Travels',
+    category: 'Live Client',
+    href: 'https://wonderwaytravels.in',
+  },
+  {
     id: 'tile-fmcab',
     title: 'FM Cab Service',
     category: 'Live Client',
@@ -310,12 +353,6 @@ export const CAPABILITY_TILES: CapabilityTile[] = [
     title: 'The Lost Wonders',
     category: 'Live Client',
     href: 'https://thelostwonders.in',
-  },
-  {
-    id: 'tile-travel',
-    title: 'Travel & Hospitality',
-    category: 'Industry',
-    serviceOption: 'Business Website',
   },
   {
     id: 'tile-retail',

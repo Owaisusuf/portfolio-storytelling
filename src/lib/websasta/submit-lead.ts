@@ -1,6 +1,7 @@
 import { WEBSISTA_SITE } from '@/lib/websasta/config';
 
 export interface LeadSubmitPayload {
+  referenceCode?: string;
   fullName: string;
   businessName: string;
   phone: string;
@@ -50,26 +51,30 @@ export async function submitWebSastaLead(
       body: JSON.stringify(payload),
     });
 
-    if (response.status !== 404 && response.status !== 405) {
+    if (response.ok) {
       const data = (await response.json().catch(() => ({}))) as LeadSubmitResult;
-      if (response.ok && data.ok && data.referenceCode) {
+      if (data.ok && data.referenceCode) {
         return data;
       }
+    }
+
+    if (response.status === 400 || response.status === 409 || response.status === 429) {
+      const data = (await response.json().catch(() => ({}))) as LeadSubmitResult;
       return {
         ok: false,
         error:
           data.error ||
-          'Could not submit your enquiry. Please continue on WhatsApp so we can reply right away.',
+          'Please check the highlighted fields and try again.',
         fieldErrors: data.fieldErrors,
       };
     }
   } catch {
-    // Static host without `/api` function; proceed cleanly to HTTPS FormSubmit fallback below
+    // Static host or unreachable `/api` function; proceed cleanly to HTTPS FormSubmit fallback below
   }
 
-  // Fallback for static previews (e.g. `npx serve out`)
+  // Fallback for static previews or when server-side provider fallback returns 5xx
   try {
-    const referenceCode = createClientReferenceCode();
+    const referenceCode = payload.referenceCode?.trim() || createClientReferenceCode();
     const subject = `[WebSasta ${referenceCode}] ${payload.service} — ${payload.businessName}`;
     const res = await fetch(
       `https://formsubmit.co/ajax/${encodeURIComponent(WEBSISTA_SITE.email)}`,
@@ -83,6 +88,7 @@ export async function submitWebSastaLead(
           _subject: subject,
           _template: 'table',
           _captcha: 'false',
+          _replyto: payload.email?.trim() || undefined,
           reference: referenceCode,
           name: payload.fullName,
           business: payload.businessName,
