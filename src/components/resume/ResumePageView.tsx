@@ -3,7 +3,7 @@
 import type { CSSProperties } from 'react';
 import Image from 'next/image';
 import Link from 'next/link';
-import { ArrowRight, ArrowUpRight, Download, Printer } from 'lucide-react';
+import { ArrowRight, ArrowUpRight, Download } from 'lucide-react';
 import {
   RESUME_HIGHLIGHTS,
   RESUME_PROFILE,
@@ -144,7 +144,11 @@ export function ResumePageView() {
                     </span>
 
                     <div className="mt-2.5 flex items-center gap-1.5 text-[14px] font-semibold text-[#1f63e0] sm:mt-3.5 sm:text-[15px]">
-                      <span>Visit live site</span>
+                      <span>
+                        {project.roleLabel === 'Work in Progress'
+                          ? 'Preview build in progress'
+                          : 'Visit live site'}
+                      </span>
                       <ArrowRight
                         className="h-4 w-4 transition-transform duration-200 group-hover:translate-x-1"
                         aria-hidden="true"
@@ -338,8 +342,8 @@ export function ResumePageView() {
                   <p className="text-[5.5px] text-[#566178]">Vercel · Node · Cloudflare · Framer · Canva</p>
                   <p className="mt-1.5 text-[6px] font-semibold text-[#1f63e0]">Education &amp; Journey</p>
                   <p className="text-[5.5px] text-[#142038]">BCA (2018–21) · 12th (2017) · 10th (2015)</p>
-                  <p className="mt-1.5 text-[6px] font-semibold text-[#1f63e0]">5 Live Projects</p>
-                  <p className="text-[5.5px] text-[#566178]">wonderwaytravels.in + 4 more</p>
+                  <p className="mt-1.5 text-[6px] font-semibold text-[#1f63e0]">6 Client Projects</p>
+                  <p className="text-[5.5px] text-[#566178]">wonderwaytravels.in + 5 more</p>
                 </div>
                 <p className="text-[5.5px] text-[#566178]">{RESUME_PROFILE.email}</p>
               </div>
@@ -362,15 +366,6 @@ export function ResumePageView() {
                     <Download className="h-4 w-4" aria-hidden="true" />
                     Download PDF
                   </a>
-
-                  <button
-                    type="button"
-                    onClick={() => window.print()}
-                    className="rp-focus inline-flex h-[46px] cursor-pointer items-center gap-2 rounded-full border border-[#dce5f3] bg-white px-5 text-[14px] font-semibold text-[#1346b5] transition-colors hover:bg-[#eef4fd]"
-                  >
-                    <Printer className="h-4 w-4" aria-hidden="true" />
-                    Print View
-                  </button>
                 </div>
               </div>
             </div>

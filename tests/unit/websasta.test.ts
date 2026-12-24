@@ -161,8 +161,21 @@ describe('WebSasta validation and phone normalization', () => {
     expect(serialized).toContain('next.js');
     expect(serialized).toContain('node.js');
     expect(serialized).toContain('vibe coding');
-    expect(RESUME_PROJECTS.length).toBe(5);
+    expect(RESUME_PROJECTS.length).toBe(6);
     expect(RESUME_PROJECTS[0]?.liveUrl).toBe('https://wonderwaytravels.in');
+    const drTramboo = RESUME_PROJECTS.find((p) => p.id === 'dr-tramboo');
+    expect(drTramboo?.liveUrl).toBe('https://dr-tramboo.vercel.app');
+    expect(drTramboo?.roleLabel).toBe('Work in Progress');
+
+    const drTrambooImg = path.resolve(
+      process.cwd(),
+      'public',
+      'websasta',
+      'projects',
+      'drtramboo',
+      'live.webp'
+    );
+    expect(fs.existsSync(drTrambooImg)).toBe(true);
 
     const pdfPath = path.resolve(process.cwd(), 'public', 'owais-ahmad-mir-cv.pdf');
     expect(fs.existsSync(pdfPath)).toBe(true);

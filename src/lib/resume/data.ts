@@ -285,7 +285,29 @@ const PROJECT_DETAILS_BY_ID: Record<
   },
 };
 
-export const RESUME_PROJECTS: ResumeProjectEntry[] = PORTFOLIO_PROJECTS.map((project) => {
+const DR_TRAMBOO_PROJECT: ResumeProjectEntry = {
+  id: 'dr-tramboo',
+  number: '02',
+  name: "Dr Tramboo's Dental Care",
+  industry: 'Healthcare & Dental',
+  description:
+    'Currently working on this modern dental clinic website featuring treatment services, clinic overview, and direct WhatsApp appointment booking.',
+  liveUrl: 'https://dr-tramboo.vercel.app',
+  coverImage: '/websasta/projects/drtramboo/live.webp',
+  liveScreenshot: '/websasta/projects/drtramboo/live.webp',
+  width: 1440,
+  height: 810,
+  alt: "Dr Tramboo's Dental Care website preview currently in active development",
+  artworkType: 'live screenshot',
+  accentColor: '#1f63e0',
+  themeSurface: '#eef4fd',
+  displayOrder: 2,
+  year: '2026',
+  roleLabel: 'Work in Progress',
+  highlightPill: 'Currently working on — preview on dr-tramboo.vercel.app',
+};
+
+const MAPPED_LIVE_PROJECTS: ResumeProjectEntry[] = PORTFOLIO_PROJECTS.map((project, idx) => {
   const extra = PROJECT_DETAILS_BY_ID[project.id] ?? {
     year: '2025',
     roleLabel: 'Web & Design',
@@ -293,9 +315,17 @@ export const RESUME_PROJECTS: ResumeProjectEntry[] = PORTFOLIO_PROJECTS.map((pro
   };
   return {
     ...project,
+    number: String(idx === 0 ? 1 : idx + 2).padStart(2, '0'),
+    displayOrder: idx === 0 ? 1 : idx + 2,
     ...extra,
   };
 });
+
+export const RESUME_PROJECTS: ResumeProjectEntry[] = [
+  MAPPED_LIVE_PROJECTS[0],
+  DR_TRAMBOO_PROJECT,
+  ...MAPPED_LIVE_PROJECTS.slice(1),
+];
 
 export const RESUME_SKILLS: ResumeSkillRow[] = [
   {
