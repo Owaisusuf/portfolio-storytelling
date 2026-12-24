@@ -43,6 +43,7 @@ export interface ResumeSkillRow {
   proofBadge: string;
   description: string;
   context: string;
+  toolIds: ToolIconId[];
 }
 
 export type ToolIconId =
@@ -302,40 +303,36 @@ export const RESUME_SKILLS: ResumeSkillRow[] = [
     sublabel: 'HTML · CSS · JS · Next.js',
     proofBadge: 'Responsive, high-speed interfaces',
     description:
-      'Building clean landing pages, multi-page Next.js & React applications, Framer motion layouts, and accessible mobile-first UI.',
+      'Building clean landing pages, multi-page Next.js & React applications, Tailwind layouts, and accessible mobile-first UI.',
     context: '5 live production client websites',
+    toolIds: ['html5', 'css3', 'javascript', 'typescript', 'react', 'nextjs', 'tailwind', 'wordpress'],
   },
   {
-    skill: 'Backend APIs & Serverless',
+    skill: 'Backend APIs & Cloud Deploy',
     sublabel: 'Node.js · Cloudflare · Vercel',
     proofBadge: 'End-to-end forms, validation & edge deploy',
     description:
       'Implementing REST/serverless endpoints, Zod input validation, rate limiting, email delivery pipelines, and automated deployments on Vercel & Cloudflare.',
     context: 'Production APIs & static-edge architecture',
+    toolIds: ['nodejs', 'vercel', 'cloudflare', 'github'],
   },
   {
-    skill: 'Designing Tools — Canva, Framer & Figma',
-    sublabel: 'UI & Brand Graphics',
-    proofBadge: 'Visual systems, social kits & prototypes',
-    description:
-      'Creating brand graphics, campaign visuals, UI mockups, and interactive layouts using Canva, Framer, and Figma.',
-    context: 'WebSasta & Client Projects',
-  },
-  {
-    skill: 'AI-Assisted Engineering & Vibe Coding',
-    sublabel: 'Favorite Workflow',
+    skill: 'Design & AI Vibe Coding',
+    sublabel: 'Canva · Framer · Figma · AI',
     proofBadge: 'Mostly using AI to create things',
     description:
-      'Vibe coding is my favorite workflow — directing AI tools to architect, refine, debug, and ship full-featured websites rapidly.',
-    context: 'Daily web & creative product workflow',
+      'Designing brand graphics and interactive layouts in Canva, Framer, and Figma — paired with AI-assisted vibe coding (my favorite workflow) to ship fast.',
+    context: 'Daily creative & web engineering workflow',
+    toolIds: ['framer', 'canva', 'figma', 'ai'],
   },
   {
-    skill: 'Languages & Collaboration',
-    sublabel: 'Communication & Delivery',
+    skill: 'Languages & Client Delivery',
+    sublabel: 'Communication & SEO Setup',
     proofBadge: 'English · Urdu · Kashmiri · Hindi',
     description:
-      'Structured requirements gathering, WordPress/DNS/SSL management, technical SEO setup, and reliable client handover.',
+      'Clear requirements alignment, WordPress/DNS/SSL management, technical SEO setup, and dependable client handover across India & remote teams.',
     context: 'Remote & on-site ready',
+    toolIds: [],
   },
 ];
 

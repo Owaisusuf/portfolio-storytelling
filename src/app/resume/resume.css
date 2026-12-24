@@ -114,14 +114,20 @@
   animation: rpPulse 2.4s ease-in-out infinite;
 }
 
-.rp-sticky-project {
+.rp-sticky-project,
+.rp-sticky-card {
   position: sticky;
-  top: 82px;
+  top: calc(80px + var(--stack-i, 0) * 10px);
+  box-shadow:
+    0px -4px 16px rgba(19, 70, 181, 0.06),
+    0px 8px 24px rgba(19, 70, 181, 0.1),
+    0px 24px 48px rgba(19, 70, 181, 0.08);
 }
 
 @media (min-width: 768px) {
-  .rp-sticky-project {
-    top: 100px;
+  .rp-sticky-project,
+  .rp-sticky-card {
+    top: calc(94px + var(--stack-i, 0) * 10px);
   }
 }
 
@@ -199,7 +205,8 @@
     break-inside: avoid;
   }
 
-  .rp-sticky-project {
+  .rp-sticky-project,
+  .rp-sticky-card {
     position: relative !important;
     top: auto !important;
   }
