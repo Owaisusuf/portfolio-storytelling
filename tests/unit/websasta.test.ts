@@ -3,6 +3,14 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { describe, expect, it } from 'vitest';
 import {
+  RESUME_EDUCATION,
+  RESUME_PROFILE,
+  RESUME_PROJECTS,
+  RESUME_SKILLS,
+  RESUME_TIMELINE,
+  RESUME_TOOL_STACK,
+} from '@/lib/resume/data';
+import {
   buildEnquiryWhatsAppUrl,
   buildGmailComposeUrl,
   buildMailtoHref,
@@ -121,5 +129,40 @@ describe('WebSasta validation and phone normalization', () => {
         expect(fs.existsSync(fullPath), `Missing public asset: ${assetPath}`).toBe(true);
       }
     }
+  });
+
+  it('configures /resume data with requested education, skills, projects, and privacy omissions', () => {
+    expect(RESUME_PROFILE.name).toBe('Owais Ahmad Mir');
+    expect(RESUME_PROFILE.email).toBe('owaisusuf10@gmail.com');
+    expect(RESUME_PROFILE.phoneDisplay).toBe('+91-9149691391');
+
+    const serialized = JSON.stringify({
+      RESUME_PROFILE,
+      RESUME_EDUCATION,
+      RESUME_TIMELINE,
+      RESUME_SKILLS,
+      RESUME_TOOL_STACK,
+    }).toLowerCase();
+    expect(serialized).not.toContain('yousuf');
+    expect(serialized).not.toContain('s/o');
+    expect(serialized).not.toContain('ms office');
+    expect(serialized).not.toContain('3+ yrs');
+    expect(serialized).not.toContain('3 yrs');
+    expect(serialized).not.toContain('3 years');
+    expect(serialized).toContain('islamia model school');
+    expect(serialized).toContain('2015');
+    expect(serialized).toContain('candid higher secondary school');
+    expect(serialized).toContain('2017');
+    expect(serialized).toContain('canva');
+    expect(serialized).toContain('framer');
+    expect(serialized).toContain('vercel');
+    expect(serialized).toContain('next.js');
+    expect(serialized).toContain('node.js');
+    expect(serialized).toContain('vibe coding');
+    expect(RESUME_PROJECTS.length).toBe(5);
+    expect(RESUME_PROJECTS[0]?.liveUrl).toBe('https://wonderwaytravels.in');
+
+    const pdfPath = path.resolve(process.cwd(), 'public', 'owais-ahmad-mir-cv.pdf');
+    expect(fs.existsSync(pdfPath)).toBe(true);
   });
 });

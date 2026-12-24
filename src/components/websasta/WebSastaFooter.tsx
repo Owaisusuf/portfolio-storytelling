@@ -127,6 +127,13 @@ export function WebSastaFooter() {
               Pricing
             </a>
             <Link
+              href="/resume"
+              prefetch={false}
+              className="ws-focus hover:text-[var(--ws-ink-strong)]"
+            >
+              Resume
+            </Link>
+            <Link
               href="/websasta/privacy"
               prefetch={false}
               className="ws-focus hover:text-[var(--ws-ink-strong)]"

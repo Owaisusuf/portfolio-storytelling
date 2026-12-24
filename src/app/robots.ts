@@ -7,7 +7,7 @@ export default function robots(): MetadataRoute.Robots {
     rules: [
       {
         userAgent: '*',
-        allow: ['/', '/websasta', '/websasta/privacy', '/websasta/terms'],
+        allow: ['/', '/websasta', '/resume', '/websasta/privacy', '/websasta/terms'],
         disallow: ['/api/'],
       },
     ],

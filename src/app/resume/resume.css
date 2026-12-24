@@ -1,0 +1,203 @@
+.rp-root {
+  --rp-ink: #142038;
+  --rp-muted: #566178;
+  --rp-accent: #1f63e0;
+  --rp-deep: #1346b5;
+  --rp-bg: #eef4fd;
+  --rp-folder: #d2e2fa;
+  --rp-paper: #ffffff;
+  --rp-soft: #e3edfb;
+  --rp-mark: #c8e0ff;
+  --rp-line: #dce5f3;
+
+  --rp-shadow-card:
+    0px 1px 2px rgba(19, 70, 181, 0.08),
+    0px 8px 24px rgba(19, 70, 181, 0.1),
+    0px 24px 48px rgba(19, 70, 181, 0.08);
+  --rp-shadow-row:
+    0px 1px 2px rgba(19, 70, 181, 0.08),
+    0px 6px 16px rgba(19, 70, 181, 0.08);
+  --rp-shadow-cta:
+    0px 2px 4px rgba(31, 99, 224, 0.16),
+    0px 8px 18px rgba(31, 99, 224, 0.28);
+
+  background-color: var(--rp-bg);
+  color: var(--rp-ink);
+  font-family: var(--font-schibsted), system-ui, -apple-system, 'Segoe UI', sans-serif;
+  font-feature-settings: 'blwf', 'cv03', 'cv04', 'cv09', 'cv11';
+  min-height: 100vh;
+  overflow-x: clip;
+  -webkit-font-smoothing: antialiased;
+}
+
+.rp-serif {
+  font-family: var(--font-young-serif), Georgia, serif;
+  font-weight: 400;
+}
+
+.rp-tnum {
+  font-feature-settings: 'tnum';
+  font-variant-numeric: tabular-nums;
+}
+
+.rp-focus:focus-visible {
+  outline: 2px solid var(--rp-accent);
+  outline-offset: 3px;
+}
+
+.rp-top-backdrop {
+  background: linear-gradient(
+    180deg,
+    #1346b5 0%,
+    #1f63e0 440px,
+    #6395ef 610px,
+    #eef4fd 770px
+  );
+}
+
+.rp-bottom-backdrop {
+  background: linear-gradient(
+    180deg,
+    #eef4fd 0%,
+    #d2e2fa 28%,
+    #4b81e8 68%,
+    #1346b5 100%
+  );
+}
+
+.rp-card {
+  background-color: var(--rp-paper);
+  border-radius: 24px;
+  box-shadow: var(--rp-shadow-card);
+}
+
+.rp-row-card {
+  background-color: var(--rp-paper);
+  border-radius: 18px;
+  box-shadow: var(--rp-shadow-row);
+}
+
+.rp-cta-shadow {
+  box-shadow: var(--rp-shadow-cta);
+}
+
+.rp-hero-cta-shadow {
+  box-shadow: 0px 10px 20px -10px #1f63e0;
+}
+
+.rp-tab-active {
+  background-color: #ffffff;
+  color: #142038;
+  box-shadow: 0 -6px 14px -8px rgba(8, 30, 90, 0.25);
+}
+
+.rp-tab-idle {
+  background-color: rgba(255, 255, 255, 0.52);
+  color: #1346b5;
+}
+
+.rp-tab-idle:hover {
+  background-color: rgba(255, 255, 255, 0.78);
+}
+
+@keyframes rpPulse {
+  0%,
+  100% {
+    box-shadow: 0 0 0 4px rgba(31, 99, 224, 0.16);
+  }
+  50% {
+    box-shadow: 0 0 0 7px rgba(31, 99, 224, 0.06);
+  }
+}
+
+.rp-status-dot {
+  animation: rpPulse 2.4s ease-in-out infinite;
+}
+
+.rp-sticky-project {
+  position: sticky;
+  top: 100px;
+}
+
+.rp-reveal {
+  transition:
+    opacity 0.68s cubic-bezier(0.22, 1, 0.36, 1),
+    transform 0.72s cubic-bezier(0.22, 1, 0.36, 1);
+  will-change: opacity, transform;
+}
+
+.rp-reveal[data-reveal='out'] {
+  opacity: 0;
+  transform: translateY(20px);
+}
+
+.rp-reveal[data-reveal='in'] {
+  opacity: 1;
+  transform: translate3d(0, 0, 0);
+}
+
+.rp-tool-card {
+  transition:
+    transform 0.24s cubic-bezier(0.22, 1, 0.36, 1),
+    border-color 0.24s ease,
+    box-shadow 0.24s ease,
+    background-color 0.24s ease;
+}
+
+.rp-tool-card:hover {
+  transform: translateY(-3px);
+  border-color: rgba(31, 99, 224, 0.35);
+  background-color: #f4f8ff;
+  box-shadow: 0 10px 24px rgba(19, 70, 181, 0.1);
+}
+
+@media (max-width: 767px) {
+  .rp-sticky-project {
+    position: relative;
+    top: auto;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .rp-reveal,
+  .rp-tool-card,
+  .rp-status-dot {
+    animation: none !important;
+    transition: none !important;
+    opacity: 1 !important;
+    transform: none !important;
+  }
+}
+
+@media print {
+  .rp-no-print {
+    display: none !important;
+  }
+
+  .rp-reveal {
+    opacity: 1 !important;
+    transform: none !important;
+  }
+
+  .rp-root,
+  .rp-top-backdrop,
+  .rp-bottom-backdrop {
+    background: #ffffff !important;
+    color: #142038 !important;
+    min-height: auto !important;
+  }
+
+  .rp-card,
+  .rp-row-card,
+  .rp-folder-shell {
+    box-shadow: none !important;
+    background: #ffffff !important;
+    border: 1px solid #dce5f3 !important;
+    break-inside: avoid;
+  }
+
+  .rp-sticky-project {
+    position: relative !important;
+    top: auto !important;
+  }
+}
