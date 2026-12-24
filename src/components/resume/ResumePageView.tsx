@@ -55,21 +55,20 @@ export function ResumePageView() {
               </p>
 
               <div className="mt-7 divide-y divide-[#dce5f3] border-t border-[#dce5f3]">
-                {RESUME_HIGHLIGHTS.map((item) => (
-                  <div
-                    key={item.metric}
-                    className="grid grid-cols-1 gap-2 py-5 sm:grid-cols-12 sm:items-center sm:gap-6"
-                  >
-                    <p className="rp-serif rp-tnum text-[30px] leading-none text-[#1f63e0] sm:col-span-4 sm:text-[34px]">
-                      {item.metric}
-                    </p>
-                    <div className="sm:col-span-8">
-                      <p className="text-[15px] leading-[1.5] text-[#142038] sm:text-[16px]">
-                        {item.text}
+                {RESUME_HIGHLIGHTS.map((item, idx) => (
+                  <ResumeReveal key={item.metric} delayMs={idx * 60}>
+                    <div className="grid grid-cols-1 gap-2 py-5 sm:grid-cols-12 sm:items-center sm:gap-6">
+                      <p className="rp-serif rp-tnum text-[30px] leading-none text-[#1f63e0] sm:col-span-4 sm:text-[34px]">
+                        {item.metric}
                       </p>
-                      <p className="mt-0.5 text-[14px] text-[#566178]">{item.period}</p>
+                      <div className="sm:col-span-8">
+                        <p className="text-[15px] leading-[1.5] text-[#142038] sm:text-[16px]">
+                          {item.text}
+                        </p>
+                        <p className="mt-0.5 text-[14px] text-[#566178]">{item.period}</p>
+                      </div>
                     </div>
-                  </div>
+                  </ResumeReveal>
                 ))}
               </div>
             </div>
@@ -136,7 +135,7 @@ export function ResumePageView() {
             </div>
           </ResumeReveal>
 
-          <div className="mt-8 space-y-6">
+          <div className="mt-8 space-y-5 sm:space-y-6">
             {RESUME_PROJECTS.map((project, idx) => (
               <a
                 key={project.id}
@@ -146,7 +145,7 @@ export function ResumePageView() {
                 style={{ zIndex: idx + 1 }}
                 className="rp-card rp-sticky-project rp-focus group grid grid-cols-1 overflow-hidden transition-transform duration-300 hover:-translate-y-0.5 md:min-h-[275px] md:grid-cols-12"
               >
-                <div className="relative aspect-[16/10] w-full overflow-hidden bg-[#eef4fd] md:col-span-6 md:aspect-auto md:h-full">
+                <div className="relative aspect-[16/9] w-full overflow-hidden bg-[#eef4fd] sm:aspect-[16/10] md:col-span-6 md:aspect-auto md:h-full">
                   <Image
                     src={project.liveScreenshot}
                     alt={project.alt}
@@ -156,33 +155,33 @@ export function ResumePageView() {
                   />
                 </div>
 
-                <div className="flex flex-col justify-between p-6 sm:p-7 md:col-span-6">
+                <div className="flex flex-col justify-between p-4 sm:p-7 md:col-span-6">
                   <div>
-                    <div className="flex flex-wrap items-center gap-2 text-[13px]">
-                      <span className="rp-tnum rounded-full bg-[#1f63e0] px-3 py-0.5 font-semibold text-white">
+                    <div className="flex flex-wrap items-center gap-1.5 text-[12px] sm:gap-2 sm:text-[13px]">
+                      <span className="rp-tnum rounded-full bg-[#1f63e0] px-2.5 py-0.5 font-semibold text-white sm:px-3">
                         {project.year}
                       </span>
-                      <span className="rounded-full bg-[#e3edfb] px-3 py-0.5 font-semibold text-[#1346b5]">
+                      <span className="rounded-full bg-[#e3edfb] px-2.5 py-0.5 font-semibold text-[#1346b5] sm:px-3">
                         {project.roleLabel}
                       </span>
                       <span className="text-[#566178]">{project.industry}</span>
                     </div>
 
-                    <h3 className="rp-serif mt-3 text-[24px] leading-[1.2] text-[#142038] sm:text-[26px]">
+                    <h3 className="rp-serif mt-2 text-[21px] leading-[1.2] text-[#142038] sm:mt-3 sm:text-[26px]">
                       {project.name}
                     </h3>
 
-                    <p className="mt-2 text-[15px] leading-[1.55] text-[#566178]">
+                    <p className="mt-1.5 line-clamp-2 text-[14px] leading-[1.5] text-[#566178] sm:mt-2 sm:line-clamp-none sm:text-[15px] sm:leading-[1.55]">
                       {project.description}
                     </p>
                   </div>
 
-                  <div className="mt-5">
-                    <span className="inline-block rounded-full bg-[#c8e0ff] px-3.5 py-1.5 text-[14px] font-semibold text-[#142038] sm:text-[15px]">
+                  <div className="mt-3.5 sm:mt-5">
+                    <span className="inline-block rounded-full bg-[#c8e0ff] px-3 py-1 text-[13px] font-semibold text-[#142038] sm:px-3.5 sm:py-1.5 sm:text-[15px]">
                       {project.highlightPill}
                     </span>
 
-                    <div className="mt-3.5 flex items-center gap-1.5 text-[15px] font-semibold text-[#1f63e0]">
+                    <div className="mt-2.5 flex items-center gap-1.5 text-[14px] font-semibold text-[#1f63e0] sm:mt-3.5 sm:text-[15px]">
                       <span>Visit live site</span>
                       <ArrowRight
                         className="h-4 w-4 transition-transform duration-200 group-hover:translate-x-1"
@@ -222,14 +221,11 @@ export function ResumePageView() {
             </div>
           </ResumeReveal>
 
-          <ResumeReveal delayMs={70}>
-            <div className="rp-card mt-8 p-6 sm:p-10">
-              <div className="divide-y divide-[#dce5f3]">
-                {RESUME_SKILLS.map((row) => (
-                  <div
-                    key={row.skill}
-                    className="grid grid-cols-1 gap-3 py-5 first:pt-0 sm:grid-cols-12 sm:gap-6"
-                  >
+          <div className="rp-card mt-8 p-6 sm:p-10">
+            <div className="divide-y divide-[#dce5f3]">
+              {RESUME_SKILLS.map((row, idx) => (
+                <ResumeReveal key={row.skill} delayMs={idx * 45}>
+                  <div className="grid grid-cols-1 gap-3 py-5 first:pt-0 sm:grid-cols-12 sm:gap-6">
                     <div className="sm:col-span-4">
                       <p className="text-[16px] font-semibold text-[#142038]">{row.skill}</p>
                       <p className="mt-0.5 text-[14px] text-[#566178]">{row.sublabel}</p>
@@ -245,26 +241,25 @@ export function ResumePageView() {
                       <p className="mt-1 text-[14px] text-[#566178]">{row.context}</p>
                     </div>
                   </div>
-                ))}
+                </ResumeReveal>
+              ))}
+            </div>
+
+            {/* Latest Tools Icon Grid */}
+            <div className="mt-6 border-t border-[#dce5f3] pt-7">
+              <div className="flex flex-wrap items-baseline justify-between gap-2">
+                <h3 className="rp-serif text-[22px] leading-[1.2] text-[#142038]">
+                  Tools &amp; technologies I use
+                </h3>
+                <span className="text-[13px] font-medium text-[#566178]">
+                  Frontend &middot; Backend &middot; Cloud &middot; Design
+                </span>
               </div>
 
-              {/* Latest Tools Icon Grid */}
-              <div className="mt-6 border-t border-[#dce5f3] pt-7">
-                <div className="flex flex-wrap items-baseline justify-between gap-2">
-                  <h3 className="rp-serif text-[22px] leading-[1.2] text-[#142038]">
-                    Tools &amp; technologies I use
-                  </h3>
-                  <span className="text-[13px] font-medium text-[#566178]">
-                    Frontend &middot; Backend &middot; Cloud &middot; Design
-                  </span>
-                </div>
-
-                <div className="mt-4 grid grid-cols-2 gap-2.5 sm:grid-cols-4">
-                  {RESUME_TOOL_STACK.map((tool) => (
-                    <div
-                      key={tool.id}
-                      className="rp-tool-card flex items-center gap-3 rounded-[14px] border border-[#dce5f3] bg-white px-3.5 py-3"
-                    >
+              <div className="mt-4 grid grid-cols-2 gap-2.5 sm:grid-cols-4">
+                {RESUME_TOOL_STACK.map((tool, idx) => (
+                  <ResumeReveal key={tool.id} delayMs={(idx % 4) * 50}>
+                    <div className="rp-tool-card flex h-full items-center gap-3 rounded-[14px] border border-[#dce5f3] bg-white px-3.5 py-3">
                       <span
                         className="inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-[#e3edfb]"
                         style={{ color: tool.accent }}
@@ -280,11 +275,11 @@ export function ResumePageView() {
                         </p>
                       </div>
                     </div>
-                  ))}
-                </div>
+                  </ResumeReveal>
+                ))}
               </div>
             </div>
-          </ResumeReveal>
+          </div>
         </section>
 
         {/* Section 7: How I Build (Scroll-animated 3-Row Stack) */}

@@ -1,6 +1,6 @@
 'use client';
 
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 import Link from 'next/link';
 import { Download, Menu, X } from 'lucide-react';
 import { RESUME_PROFILE } from '@/lib/resume/data';
@@ -14,9 +14,30 @@ const NAV_LINKS = [
 
 export function ResumeNavbar() {
   const [mobileOpen, setMobileOpen] = useState(false);
+  const [scrollProgress, setScrollProgress] = useState(0);
+
+  useEffect(() => {
+    const updateProgress = () => {
+      const total = document.documentElement.scrollHeight - window.innerHeight;
+      setScrollProgress(total > 0 ? Math.min(1, Math.max(0, window.scrollY / total)) : 0);
+    };
+    updateProgress();
+    window.addEventListener('scroll', updateProgress, { passive: true });
+    return () => window.removeEventListener('scroll', updateProgress);
+  }, []);
 
   return (
-    <header className="rp-no-print sticky top-4 z-40 mx-auto w-full max-w-[1060px] px-4 sm:top-5 sm:px-6">
+    <>
+      <div
+        aria-hidden="true"
+        className="rp-no-print pointer-events-none fixed inset-x-0 top-0 z-50 h-[3px] bg-transparent"
+      >
+        <div
+          className="h-full origin-left bg-[#c8e0ff] shadow-[0_0_8px_rgba(200,224,255,0.8)] transition-transform duration-75"
+          style={{ transform: `scaleX(${scrollProgress})` }}
+        />
+      </div>
+      <header className="rp-no-print sticky top-4 z-40 mx-auto w-full max-w-[1060px] px-4 sm:top-5 sm:px-6">
       <div className="rp-card flex items-center justify-between gap-4 !rounded-full px-5 py-2.5 sm:px-7 sm:py-3">
         <a
           href="#top"
@@ -113,5 +134,6 @@ export function ResumeNavbar() {
         </div>
       )}
     </header>
+    </>
   );
 }

@@ -32,6 +32,12 @@ export function ScrollReveal({
       return;
     }
 
+    const checkInView = () => {
+      const target = el as HTMLElement;
+      const rect = target.getBoundingClientRect();
+      setVisible(rect.top < window.innerHeight - 10 && rect.bottom > 10);
+    };
+
     const observer = new IntersectionObserver(
       (entries) => {
         const entry = entries[0];
@@ -39,11 +45,16 @@ export function ScrollReveal({
         // Continuous bidirectional reveal on every scroll up/down or anchor jump
         setVisible(entry.isIntersecting);
       },
-      { threshold: 0.06, rootMargin: '-12px 0px -12px 0px' }
+      { threshold: 0.01, rootMargin: '-8px 0px -8px 0px' }
     );
 
     observer.observe(el);
-    return () => observer.disconnect();
+    queueMicrotask(checkInView);
+    window.addEventListener('scroll', checkInView, { passive: true });
+    return () => {
+      observer.disconnect();
+      window.removeEventListener('scroll', checkInView);
+    };
   }, [variant]);
 
   if (variant === 'word-mask' && typeof children === 'string') {

@@ -116,24 +116,30 @@
 
 .rp-sticky-project {
   position: sticky;
-  top: 100px;
+  top: 82px;
+}
+
+@media (min-width: 768px) {
+  .rp-sticky-project {
+    top: 100px;
+  }
 }
 
 .rp-reveal {
   transition:
-    opacity 0.68s cubic-bezier(0.22, 1, 0.36, 1),
-    transform 0.72s cubic-bezier(0.22, 1, 0.36, 1);
+    opacity 0.62s cubic-bezier(0.22, 1, 0.36, 1),
+    transform 0.68s cubic-bezier(0.22, 1, 0.36, 1);
   will-change: opacity, transform;
 }
 
 .rp-reveal[data-reveal='out'] {
   opacity: 0;
-  transform: translateY(20px);
+  transform: translate3d(0, 24px, 0) scale(0.985);
 }
 
 .rp-reveal[data-reveal='in'] {
   opacity: 1;
-  transform: translate3d(0, 0, 0);
+  transform: translate3d(0, 0, 0) scale(1);
 }
 
 .rp-tool-card {
@@ -151,11 +157,8 @@
   box-shadow: 0 10px 24px rgba(19, 70, 181, 0.1);
 }
 
-@media (max-width: 767px) {
-  .rp-sticky-project {
-    position: relative;
-    top: auto;
-  }
+.rp-tool-card:active {
+  transform: scale(0.97);
 }
 
 @media (prefers-reduced-motion: reduce) {

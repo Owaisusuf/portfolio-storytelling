@@ -201,23 +201,6 @@ export const RESUME_TIMELINE: ResumeTimelineItem[] = [
     tags: ['Next.js', 'React', 'JavaScript', 'Vercel', 'Cloudflare', 'Framer', 'Canva', 'Vibe Coding'],
   },
   {
-    id: 'premier-sales-agency',
-    kind: 'career',
-    monogram: 'P',
-    startYear: '2022',
-    dateRange: 'Jan 2022 – Aug 2025',
-    badgeLabel: 'Software & Design',
-    title: 'Assistant Manager (Software Development & Design)',
-    organization: 'Premier Sales Agency',
-    location: 'Srinagar',
-    summary:
-      'Managed software development & digital design workflows, structured web deliverables, coordinated client requirements, and kept technical operations dependable on tight timelines.',
-    highlightPrefix: 'Led ',
-    highlightMark: 'software & visual delivery',
-    highlightSuffix: ' across agency operations, web updates, and creative assets.',
-    tags: ['Frontend Web', 'Software Support', 'Canva Design', 'WordPress', 'Team Coordination'],
-  },
-  {
     id: 'edu-bca',
     kind: 'education',
     monogram: 'B',
@@ -336,7 +319,7 @@ export const RESUME_SKILLS: ResumeSkillRow[] = [
     proofBadge: 'Visual systems, social kits & prototypes',
     description:
       'Creating brand graphics, campaign visuals, UI mockups, and interactive layouts using Canva, Framer, and Figma.',
-    context: 'Premier Sales Agency & WebSasta',
+    context: 'WebSasta & Client Projects',
   },
   {
     skill: 'AI-Assisted Engineering & Vibe Coding',

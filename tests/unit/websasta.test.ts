@@ -149,6 +149,8 @@ describe('WebSasta validation and phone normalization', () => {
     expect(serialized).not.toContain('3+ yrs');
     expect(serialized).not.toContain('3 yrs');
     expect(serialized).not.toContain('3 years');
+    expect(serialized).not.toContain('premier sales');
+    expect(serialized).not.toContain('assistant manager');
     expect(serialized).toContain('islamia model school');
     expect(serialized).toContain('2015');
     expect(serialized).toContain('candid higher secondary school');

@@ -3,7 +3,7 @@
 import { useEffect, useRef, useState } from 'react';
 import { RESUME_TIMELINE } from '@/lib/resume/data';
 
-const TIMELINE_TICKS = ['2025 – Now', '2022 – 2025', '2018 – 2021', '2017 · 12th', '2015 · 10th'];
+const TIMELINE_TICKS = ['2025 – Now', '2018 – 2021', '2017 · 12th', '2015 · 10th'];
 
 export function ResumeExperienceCard() {
   const [activeId, setActiveId] = useState(RESUME_TIMELINE[0]?.id ?? '');
@@ -19,7 +19,7 @@ export function ResumeExperienceCard() {
           }
         }
       },
-      { rootMargin: '-30% 0px -46% 0px', threshold: 0.1 }
+      { rootMargin: '-18% 0px -45% 0px', threshold: 0.01 }
     );
 
     for (const el of Object.values(itemRefs.current)) {
@@ -60,7 +60,7 @@ export function ResumeExperienceCard() {
             Click any segment to jump across roles and academic milestones
           </p>
 
-          <div className="mt-3 grid grid-cols-10 gap-1.5">
+          <div className="mt-3 grid grid-cols-4 gap-1.5">
             {RESUME_TIMELINE.map((item) => {
               const isActive = item.id === activeItem.id;
               return (
@@ -69,7 +69,7 @@ export function ResumeExperienceCard() {
                   type="button"
                   onClick={() => jumpToMilestone(item.id)}
                   aria-label={`Jump to ${item.title} (${item.dateRange})`}
-                  className={`rp-focus col-span-2 h-2.5 cursor-pointer rounded-full transition-colors ${
+                  className={`rp-focus h-2.5 cursor-pointer rounded-full transition-colors ${
                     isActive ? 'bg-[#1f63e0]' : 'bg-[#c8e0ff] hover:bg-[#9ec4fb]'
                   }`}
                 />
